@@ -112,12 +112,15 @@ export default function Header() {
                   <i className="ri-menu-line text-lg font-bold"></i>
                 </button>
               </DrawerTrigger>
-              <DrawerContent className="!border-l !border-black/10 !bg-white !text-[#111111] p-8 pt-8 dark:!border-white/10 dark:!bg-[#1a1a1a] dark:!text-white sm:!w-[420px]">
-                <DrawerHeader className="mb-10 flex items-center justify-between p-0">
+              <DrawerContent
+                aria-describedby={undefined}
+                className="!border-l !border-black/10 !bg-white !text-[#111111] p-8 pt-8 dark:!border-white/10 dark:!bg-[#1a1a1a] dark:!text-white sm:!w-[420px]"
+              >
+                <DrawerHeader className="flex shrink-0 items-center justify-between p-0">
                   <DrawerTitle asChild>
                     <Link
                       href="/"
-                      className="group flex items-center gap-2.5 px-3.5 py-1.5"
+                      className="group flex items-center gap-2.5 py-1.5"
                       onClick={() => setViewModal(false)}
                     >
                       <Image
@@ -144,7 +147,7 @@ export default function Header() {
 
                 <nav
                   aria-label="Mobile navigation"
-                  className="flex flex-col gap-8 pb-12 font-display text-4xl leading-none tracking-tight"
+                  className="flex flex-1 flex-col items-center justify-center gap-8 py-8 text-center font-display text-4xl leading-none tracking-tight"
                 >
                   {headerNavLinks.map((link) => (
                     <Link
@@ -158,8 +161,8 @@ export default function Header() {
                   ))}
                 </nav>
 
-                <div className="mt-auto border-t border-black/10 pt-8 dark:border-white/10">
-                  <div className="mb-6 sm:hidden">
+                <div className="mt-auto flex flex-col items-center border-t border-black/10 pt-8 text-center dark:border-white/10">
+                  <div className="mb-6 w-full sm:hidden">
                     <Link
                       href="/contact"
                       onClick={() => setViewModal(false)}
@@ -171,10 +174,10 @@ export default function Header() {
                       <ArrowIcon />
                     </Link>
                   </div>
-                  <p className="mb-5 font-mono text-[11px] font-bold uppercase tracking-[0.32em] text-[#111111]/45 dark:text-white/50">
+                  <p className="mb-5 text-center font-mono text-[11px] font-bold uppercase tracking-[0.32em] text-[#111111]/45 dark:text-white/50">
                     Connect
                   </p>
-                  <Socials className="px-0" />
+                  <Socials className="justify-center px-0" />
                 </div>
               </DrawerContent>
             </Drawer>

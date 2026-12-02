@@ -1,4 +1,5 @@
 import { socials } from "@/assets/data";
+import { cn } from "@/lib/utils";
 
 const SOCIAL_LABELS: Record<string, string> = {
   email: "Email Divine Orji",
@@ -20,7 +21,7 @@ export default function Socials({
   iconClassName = "",
 }: SocialsProps) {
   return (
-    <div className={`flex items-center gap-6 px-5 ${className}`.trim()}>
+    <div className={cn("flex items-center gap-6 px-5", className)}>
       {socials.map((social, idx) => (
         <a
           key={idx}
@@ -28,9 +29,12 @@ export default function Socials({
           rel="noreferrer"
           target="_blank"
           aria-label={SOCIAL_LABELS[social.type] ?? social.type}
-          className={`text-[#111111]/68 transition-colors hover:text-black dark:text-white/72 dark:hover:text-white ${linkClassName}`.trim()}
+          className={cn(
+            "text-[#111111]/68 transition-colors hover:text-black dark:text-white/72 dark:hover:text-white",
+            linkClassName,
+          )}
         >
-          <i aria-hidden="true" className={`${social.icon} text-xl ${iconClassName}`.trim()}></i>
+          <i aria-hidden="true" className={cn(social.icon, "text-xl", iconClassName)}></i>
         </a>
       ))}
     </div>

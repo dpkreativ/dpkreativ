@@ -36,10 +36,26 @@ jest.mock('next/image', () => ({
 
 jest.mock('next/link', () => ({
   __esModule: true,
-  default: ({ children, href, onClick }: any) => <a href={href} onClick={onClick}>{children}</a>,
+  default: ({ children, href, ...props }: any) => <a href={href} {...props}>{children}</a>,
 }));
 
 describe('Header', () => {
+  beforeAll(() => {
+    Object.defineProperty(window, 'matchMedia', {
+      writable: true,
+      value: jest.fn().mockImplementation((query: string) => ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: jest.fn(),
+        removeListener: jest.fn(),
+        addEventListener: jest.fn(),
+        removeEventListener: jest.fn(),
+        dispatchEvent: jest.fn(),
+      })),
+    });
+  });
+
   it('renders logo and menu button', () => {
     render(<Header />);
     // The button has aria-label="Toggle menu"
@@ -83,5 +99,22 @@ describe('Header', () => {
     expect(logo.compareDocumentPosition(nav!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(nav!.compareDocumentPosition(themeToggle) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(themeToggle.compareDocumentPosition(menuButton) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('centers the navigation and connect content inside the hamburger menu drawer', () => {
+    render(<Header />);
+
+    fireEvent.click(screen.getByRole('button', { name: /Toggle menu/i }));
+
+    const mobileNav = screen.getByRole('navigation', { name: /Mobile navigation/i });
+    expect(mobileNav).toHaveClass('flex-1', 'items-center', 'justify-center', 'text-center');
+
+    const connectHeading = screen.getByText('Connect');
+    expect(connectHeading).toHaveClass('text-center');
+    expect(connectHeading.parentElement).toHaveClass('flex', 'flex-col', 'items-center', 'text-center');
+
+    const socialsContainer = connectHeading.nextElementSibling;
+    expect(socialsContainer).toHaveClass('justify-center', 'px-0');
+    expect(socialsContainer).not.toHaveClass('px-5');
   });
 });
