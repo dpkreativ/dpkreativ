@@ -3,7 +3,7 @@ title: "How to create a re-usable modal in VueJS with TailwindCSS"
 slug: "create-beautiful-modal-vuejs-tailwindcss"
 publishedAt: "2021-08-30T04:33:30.207Z"
 brief: "A modal is an element that pops up in front of other content on a website and disables the main page. Users must then complete some action on the modal or…"
-coverImage: "https://cdn.hashnode.com/res/hashnode/image/upload/v1657165841784/yR2yQrRfF.png"
+coverImage: "https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/create-beautiful-modal-vuejs-tailwindcss/cover.png"
 tags:
   - "CSS"
   - "Vue.js"
@@ -27,7 +27,7 @@ Tailwind uses utility classes instead of semantic classes. This means you can re
 This is a sample of what we will build:
 
 
-![modal-open.jpg](https://cdn.hashnode.com/res/hashnode/image/upload/v1630273601705/qW6wJNOoJ.jpeg)
+![modal-open.jpg](https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/create-beautiful-modal-vuejs-tailwindcss/image-01.jpg)
 
 Click [here](https://dpkreativ-vue-modal.netlify.app/) for a live demo.
 
@@ -60,7 +60,7 @@ vue create vue-modal
 ```
 Choose a preset to determine the features you want on your Vue project. For this tutorial, we will choose Vue 3 with default settings for babel and eslint.
 
-![vue-modal-preset.jpg](https://cdn.hashnode.com/res/hashnode/image/upload/v1629623486119/jnI1fEj4P.jpeg)
+![vue-modal-preset.jpg](https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/create-beautiful-modal-vuejs-tailwindcss/image-02.jpg)
 
 Press `Enter` on your keyboard, and wait for the CLI to set up the project for you automatically. 
 After Vue CLI has successfully created your project, navigate into your project folder by running this command in your terminal:
@@ -238,7 +238,7 @@ Here's what we did:
 - In the modal component, we set `v-show` to `"isModalVisible"`. `v-show` is a boolean attribute in Vue that toggles an element's `display` property. This means `isModalVisible` will be set to `true` or `false`.
 
 This is what the button looks like:
-![modal-closed.jpg](https://cdn.hashnode.com/res/hashnode/image/upload/v1630293449823/g7zIPVp7S.jpeg)
+![modal-closed.jpg](https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/create-beautiful-modal-vuejs-tailwindcss/image-03.jpg)
 
 Let's now write our `showModal` function. In your `App.vue` file, update `<script>` with the code below:
 ```
@@ -312,7 +312,7 @@ Open your `Modal.vue` file, and let's begin.<br>
 ```
 Your modal should look like this now:
 
-![modal-sample.jpg](https://cdn.hashnode.com/res/hashnode/image/upload/v1630293797256/tbQlP58uX.jpeg)
+![modal-sample.jpg](https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/create-beautiful-modal-vuejs-tailwindcss/image-04.jpg)
 
 **Modal Header:** We will add a header to our component. Update `<template>` with the code below:
 ```

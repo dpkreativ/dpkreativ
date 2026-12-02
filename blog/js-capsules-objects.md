@@ -3,7 +3,7 @@ title: "JS Capsules: Objects"
 slug: "js-capsules-objects"
 publishedAt: "2022-01-14T14:01:48.341Z"
 brief: "All JavaScript values are objects, except primitives. An object is a collection of properties in key: value pairs. To understand better, let's take a…"
-coverImage: "https://cdn.hashnode.com/res/hashnode/image/upload/v1656876922616/8fRynrUti.png"
+coverImage: "https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/js-capsules-objects/cover.png"
 tags:
   - "JavaScript"
   - "Objects"

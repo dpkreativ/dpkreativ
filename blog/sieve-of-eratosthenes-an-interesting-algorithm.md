@@ -3,7 +3,7 @@ title: "Sieve of Eratosthenes: An Interesting Algorithm"
 slug: "sieve-of-eratosthenes-an-interesting-algorithm"
 publishedAt: "2022-08-13T06:51:00.328Z"
 brief: "The Sieve of Eratosthenes is an ancient math algorithm. It finds all prime numbers between 0 and a given limit."
-coverImage: "https://cdn.hashnode.com/res/hashnode/image/upload/v1660360599839/fJexcTune.png"
+coverImage: "https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/sieve-of-eratosthenes-an-interesting-algorithm/cover.png"
 tags:
   - "General Programming"
   - "JavaScript"

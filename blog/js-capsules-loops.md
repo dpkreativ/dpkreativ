@@ -3,7 +3,7 @@ title: "JS Capsules: Loops"
 slug: "js-capsules-loops"
 publishedAt: "2020-09-09T12:48:56.870Z"
 brief: "A loop is a sequence of instructions, repeated until a certain condition is reached. Loops are used in JavaScript to perform repeated tasks based on a…"
-coverImage: "https://cdn.hashnode.com/res/hashnode/image/upload/v1657166831851/DiOlTNZPa.png"
+coverImage: "https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/js-capsules-loops/cover.png"
 tags:
   - "2Articles1Week"
   - "General Programming"

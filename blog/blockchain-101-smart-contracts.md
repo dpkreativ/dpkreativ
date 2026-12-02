@@ -3,7 +3,7 @@ title: "Blockchain 101: Smart Contracts"
 slug: "blockchain-101-smart-contracts"
 publishedAt: "2022-12-29T18:20:13.840Z"
 brief: "Ethereum is a popular blockchain platform for developing and deploying decentralized applications (DApps) and other digital assets. One of the key features…"
-coverImage: "https://cdn.hashnode.com/res/hashnode/image/upload/v1672337948789/7a410736-ea3a-44dc-9318-392d4206bb95.webp"
+coverImage: "https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/blockchain-101-smart-contracts/cover.webp"
 tags:
   - "General Programming"
   - "web3.0"

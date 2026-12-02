@@ -3,7 +3,7 @@ title: "Side Effects in React: useLayoutEffect vs useEffect"
 slug: "side-effects-in-react-uselayouteffect-vs-useeffect"
 publishedAt: "2025-02-19T03:07:41.538Z"
 brief: "React’s data flow process is straightforward—it breaks down the user interface into components, builds a tree of elements, and updates the DOM when components change. Explore how to handle side effects using useLayoutEffect and compare it with useEffect."
-coverImage: "https://cdn.hashnode.com/res/hashnode/image/stock/unsplash/mYBybDaWUzM/upload/bda3f5e622fca60afd3c791e308ee4d6.jpeg"
+coverImage: "https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/side-effects-in-react-uselayouteffect-vs-useeffect/cover.jpg"
 tags:
   - "React"
   - "useEffect"

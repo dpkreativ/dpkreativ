@@ -3,7 +3,7 @@ title: "Cool VS-Code Themes for Developers"
 slug: "cool-vs-code-themes-for-developers"
 publishedAt: "2020-09-03T10:30:08.542Z"
 brief: "Visual Studio Code is one of the most popular IDEs used by developers. It's features include support for debugging, integrated Git and GitHub, intelligent…"
-coverImage: "https://cdn.hashnode.com/res/hashnode/image/upload/v1599129474139/uhX7Gq2-w.jpeg"
+coverImage: "https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/cool-vs-code-themes-for-developers/cover.jpg"
 tags:
   - "Visual Studio Code"
   - "Microsoft"

@@ -3,7 +3,7 @@ title: "Best Practices for Testing React Apps"
 slug: "best-practices-for-testing-react-apps"
 publishedAt: "2025-01-20T07:55:32.725Z"
 brief: "The React community is full of developers who are passionate about maintaining good development practices through testing. Many great tools and techniques…"
-coverImage: "https://cdn.hashnode.com/res/hashnode/image/upload/v1737358976319/7c504ebe-af70-4c60-b6a1-ed788da10555.png"
+coverImage: "https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/best-practices-for-testing-react-apps/cover.png"
 tags:
   - "Testing"
   - "React"

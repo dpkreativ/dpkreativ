@@ -3,7 +3,7 @@ title: "JS Capsules: Array.splice() vs Array.slice()"
 slug: "js-capsules-arraysplice-vs-arrayslice"
 publishedAt: "2022-01-08T09:38:04.521Z"
 brief: "While working with arrays, most developers often find it challenging to differentiate between Array.prototype.splice() and Array.prototype.slice(). In this…"
-coverImage: "https://cdn.hashnode.com/res/hashnode/image/upload/v1656877053757/LAxr-fVWx.png"
+coverImage: "https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/js-capsules-arraysplice-vs-arrayslice/cover.png"
 tags:
   - "JavaScript"
   - "2Articles1Week"

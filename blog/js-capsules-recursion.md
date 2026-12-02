@@ -3,7 +3,7 @@ title: "JS Capsules: Recursion"
 slug: "js-capsules-recursion"
 publishedAt: "2020-10-22T20:45:28.904Z"
 brief: "Recursion is when a function calls itself until it is stopped, otherwise it continues to call itself forever. A function that does this is called a…"
-coverImage: "https://cdn.hashnode.com/res/hashnode/image/upload/v1603341887111/OvAKAVyaO.jpeg"
+coverImage: "https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/js-capsules-recursion/cover.jpg"
 tags:
   - "2Articles1Week"
   - "JavaScript"

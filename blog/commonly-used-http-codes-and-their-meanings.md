@@ -3,7 +3,7 @@ title: "Commonly used HTTP codes and their meanings"
 slug: "commonly-used-http-codes-and-their-meanings"
 publishedAt: "2021-04-13T17:06:19.459Z"
 brief: "By going through this article, you will learn about some common HTTP status codes, what they mean and when they are typically used. Simply put, a HTTP…"
-coverImage: "https://cdn.hashnode.com/res/hashnode/image/upload/v1657166521168/BfT-7GnHN.png"
+coverImage: "https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/commonly-used-http-codes-and-their-meanings/cover.png"
 tags:
   - "backend"
   - "Programming Tips"

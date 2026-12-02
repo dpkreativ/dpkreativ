@@ -3,7 +3,7 @@ title: "How to set up Doppler's CLI on Windows 10"
 slug: "how-to-set-up-dopplers-cli-on-windows-10"
 publishedAt: "2021-09-26T07:58:53.353Z"
 brief: "This article is about setting up Doppler’s Command Line Interface (CLI) on a Windows 10 Personal Computer (PC). You will install Scoop package manager, use…"
-coverImage: "https://cdn.hashnode.com/res/hashnode/image/upload/v1632642726102/OCKhbpUL8.png"
+coverImage: "https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/how-to-set-up-dopplers-cli-on-windows-10/cover.png"
 tags:
   - "Security"
   - "cli"
@@ -41,14 +41,14 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 In the prompt that appears, type ` A ` to accept all changes to execution policy.
 
-![scoop1.jpg](https://cdn.hashnode.com/res/hashnode/image/upload/v1632641087974/RFWUFTCtN.jpeg)
+![scoop1.jpg](https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/how-to-set-up-dopplers-cli-on-windows-10/image-01.jpg)
 
 Then run the command:
 ```
 iwr -useb get.scoop.sh | iex
 ```
 
-![scoop-install.jpg](https://cdn.hashnode.com/res/hashnode/image/upload/v1632641127894/dbQQqI18H.jpeg)
+![scoop-install.jpg](https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/how-to-set-up-dopplers-cli-on-windows-10/image-02.jpg)
 
 Verify your installation of Scoop by running the command below:
 ```
@@ -61,13 +61,13 @@ In your terminal, add Doppler’s scoop repo by running the command below:
 scoop bucket add doppler https://github.com/DopplerHQ/scoop-doppler.git
 ```
 
-![doppler_cli install.jpg](https://cdn.hashnode.com/res/hashnode/image/upload/v1632641194228/uOFGpXarC.jpeg)
+![doppler_cli install.jpg](https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/how-to-set-up-dopplers-cli-on-windows-10/image-03.jpg)
 
 Next, install Doppler by running the command:
 ```
 scoop install doppler
 ```
-![scoop-install2.jpg](https://cdn.hashnode.com/res/hashnode/image/upload/v1632641206424/9mzWaVsue.jpeg)
+![scoop-install2.jpg](https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/how-to-set-up-dopplers-cli-on-windows-10/image-04.jpg)
 
 
 Verify your installation of Doppler by running the command:
@@ -82,19 +82,19 @@ doppler login
  ```
 When you grant the CLI permission to open your browser, it will automatically create and copy an auth code, and open a browser window for authentication. Paste the auth code, then click on “Next”
 
-![auth.jpg](https://cdn.hashnode.com/res/hashnode/image/upload/v1632641272769/L_CIQ6PMK.jpeg)
+![auth.jpg](https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/how-to-set-up-dopplers-cli-on-windows-10/image-05.jpg)
 
 In the next window, choose a memorable name for your auth token, then click “Finish Login”
-![login-done.jpg](https://cdn.hashnode.com/res/hashnode/image/upload/v1632641282368/Q6E_wW0mD.jpeg)
+![login-done.jpg](https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/how-to-set-up-dopplers-cli-on-windows-10/image-06.jpg)
 
 ## Create a project
 In your browser, log into your [Doppler dashboard](https://dashboard.doppler.com/) and click the “+” icon to create a new project.
 
-![project-name.jpg](https://cdn.hashnode.com/res/hashnode/image/upload/v1632641318577/sbqmv3Sf-.jpeg)
+![project-name.jpg](https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/how-to-set-up-dopplers-cli-on-windows-10/image-07.jpg)
 
 In your PC terminal, create your project folder or navigate to an existing project folder:
 
-![create-project.jpg](https://cdn.hashnode.com/res/hashnode/image/upload/v1632641334969/CNEe8jiUE.jpeg)
+![create-project.jpg](https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/how-to-set-up-dopplers-cli-on-windows-10/image-08.jpg)
 
 ## Configure Doppler for project
 In your terminal, run the command below to setup Doppler in your project’s root directory:
@@ -103,15 +103,15 @@ doppler setup
 ```
 Select your project from Doppler:
 
-![select-project.jpg](https://cdn.hashnode.com/res/hashnode/image/upload/v1632641360266/57lX8sZKqd.jpeg)
+![select-project.jpg](https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/how-to-set-up-dopplers-cli-on-windows-10/image-09.jpg)
 
 Select a config environment:
 
-![select-config.jpg](https://cdn.hashnode.com/res/hashnode/image/upload/v1632641380425/9jgdcsEn6.jpeg)
+![select-config.jpg](https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/how-to-set-up-dopplers-cli-on-windows-10/image-10.jpg)
 
 Done!
 
-![config-done.jpg](https://cdn.hashnode.com/res/hashnode/image/upload/v1632641413862/h74jqiJb7.jpeg)
+![config-done.jpg](https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/how-to-set-up-dopplers-cli-on-windows-10/image-11.jpg)
 
 ## Summary
 In this article, we explored how to set up Doppler’s CLI on a Windows 10 PC. You can continue the development process by adding your secrets to Doppler through the dashboard, deleting the .env file in your project, or integrating with any platforms of your choice.

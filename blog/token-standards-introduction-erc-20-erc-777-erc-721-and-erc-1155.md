@@ -3,7 +3,7 @@ title: "Token standards introduction: ERC-20, ERC-777, ERC-721, and ERC-1155"
 slug: "token-standards-introduction-erc-20-erc-777-erc-721-and-erc-1155"
 publishedAt: "2025-02-01T09:15:52.300Z"
 brief: "With the rise in popularity of blockchain technologies and cryptocurrencies, many more tokens are being created. Learn how ERC-20, ERC-777, ERC-721, and ERC-1155 work and when to use each standard."
-coverImage: "https://cdn.hashnode.com/res/hashnode/image/upload/v1738401296548/7c326172-2496-461d-af9a-42d280d136e2.jpeg"
+coverImage: "https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/token-standards-introduction-erc-20-erc-777-erc-721-and-erc-1155/cover.jpg"
 tags:
   - "Blockchain"
   - "Ethereum"

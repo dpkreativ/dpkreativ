@@ -31,7 +31,9 @@ describe("local markdown blog loader", () => {
       expect(post.brief).toBeTruthy();
       expect(post.canonicalUrl).toMatch(/^https:\/\//);
       expect(post.sourceUrl).toMatch(/^https:\/\/dpkreativ\.hashnode\.dev\//);
-      expect(post.coverImage?.url).toMatch(/^https:\/\/cdn\.hashnode\.com\//);
+      expect(post.coverImage?.url).toMatch(
+        /^https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/blog\//
+      );
       expect(Array.isArray(post.tags)).toBe(true);
       expect(post.readTimeInMinutes).toBeGreaterThan(0);
       expect(post.content.markdown.length).toBeGreaterThan(200);

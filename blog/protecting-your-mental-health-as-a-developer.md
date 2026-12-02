@@ -3,7 +3,7 @@ title: "Protecting Your Mental Health as a Developer"
 slug: "protecting-your-mental-health-as-a-developer"
 publishedAt: "2022-07-04T09:24:09.984Z"
 brief: "Being a developer often feels like riding a roller coaster. Some days you’re high and ecstatic; others, you’re at your lowest point - rock bottom. Here are…"
-coverImage: "https://cdn.hashnode.com/res/hashnode/image/upload/v1656924272819/yDN-xqMaH.png"
+coverImage: "https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/protecting-your-mental-health-as-a-developer/cover.png"
 tags:
   - "2Articles1Week"
   - "Mental Health"
@@ -20,27 +20,27 @@ Here are five tips that help me protect my mental health while riding this tech 
 
 ## Understand yourself
 
-![understand-yourself.png](https://cdn.hashnode.com/res/hashnode/image/upload/v1656925450677/_GSxighsz.png)
+![understand-yourself.png](https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/protecting-your-mental-health-as-a-developer/image-01.png)
 Everybody is different, so what works for some of your peers might not work for you. Understand how your body works, when and how you’re most efficient, then optimize for it.
 
 ## Plan ahead
 
-![plan-ahead.jpg](https://cdn.hashnode.com/res/hashnode/image/upload/v1656925329312/OLsH_x6zK.jpg)
+![plan-ahead.jpg](https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/protecting-your-mental-health-as-a-developer/image-02.jpg)
 Whether you’re working on a large or a small side-project, planning ahead can help you organize the right tools you need to get the job done, boosting your productivity and improving your mental health.
 
 ## Have a schedule
 
-![have-a-schedule.jpg](https://cdn.hashnode.com/res/hashnode/image/upload/v1656925810238/xV1VsA3y0.jpg)
+![have-a-schedule.jpg](https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/protecting-your-mental-health-as-a-developer/image-03.jpg)
 While working on an exciting project, it is often easy to spend long hours and forget that the world exists. But this kind of dedication can lead to burnout. Having a schedule helps moderate the hours spent on a project, so you can avoid burnout.
 
 ## Take breaks
 
-![take-breaks.jpg](https://cdn.hashnode.com/res/hashnode/image/upload/v1656926316042/9M979-8LO.jpg)
+![take-breaks.jpg](https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/protecting-your-mental-health-as-a-developer/image-04.jpg)
 Go for a walk, get good sleep, hang out with friends, and do non-tech stuff. There’s more to life than work, and you’ll feel happier/more fulfilled when you explore these other aspects.
 
 ## Guard your heart
 
-![guard-your-heart.jpg](https://cdn.hashnode.com/res/hashnode/image/upload/v1656926453030/jiIAnyQZ1.jpg)
+![guard-your-heart.jpg](https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/protecting-your-mental-health-as-a-developer/image-05.jpg)
 It is easy to fall into episodes of self-doubt, especially when you feel like you’re not performing at peak productivity levels. This is known as “Imposter Syndrome.” In moments like this, it helps to meditate, reflect on how far you’ve come, and understand that it’s a marathon, not a race.
 
 ## Conclusion

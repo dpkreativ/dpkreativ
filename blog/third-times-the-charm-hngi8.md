@@ -3,7 +3,7 @@ title: "Third Time's the Charm - HNGi8"
 slug: "third-times-the-charm-hngi8"
 publishedAt: "2021-08-15T20:27:02.662Z"
 brief: "Highlights from a tech bro's journey to mastery"
-coverImage: "https://cdn.hashnode.com/res/hashnode/image/upload/v1656930018157/hMSX39wEf.png"
+coverImage: "https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/third-times-the-charm-hngi8/cover.png"
 tags:
   - "internships"
   - "community"

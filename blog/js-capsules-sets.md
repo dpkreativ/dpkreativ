@@ -3,7 +3,7 @@ title: "JS Capsules: Sets"
 slug: "js-capsules-sets"
 publishedAt: "2022-09-23T02:33:19.266Z"
 brief: "A Set is a collection of unique values. The emphasis on unique is because a Set cannot store the same data more than once. It stores each piece of data as…"
-coverImage: "https://cdn.hashnode.com/res/hashnode/image/upload/v1663900061200/pcfN3I_Jb.png"
+coverImage: "https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/js-capsules-sets/cover.png"
 tags:
   - "2Articles1Week"
   - "General Programming"

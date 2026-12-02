@@ -3,7 +3,7 @@ title: "React useReducer Hook: The Ultimate Guide"
 slug: "react-usereducer-hook-the-ultimate-guide"
 publishedAt: "2025-02-16T20:23:24.982Z"
 brief: "State management means keeping track of how our data changes over time. Explore React’s useReducer hook, how reducers work, practical examples, and when to choose useReducer over useState."
-coverImage: "https://cdn.hashnode.com/res/hashnode/image/stock/unsplash/qp51FQhBnS0/upload/87e8b09de316771849f28ea651202879.jpeg"
+coverImage: "https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/react-usereducer-hook-the-ultimate-guide/cover.jpg"
 tags:
   - "React"
   - "State Management"

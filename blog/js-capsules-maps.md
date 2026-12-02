@@ -3,7 +3,7 @@ title: "JS Capsules: Maps"
 slug: "js-capsules-maps"
 publishedAt: "2022-07-03T21:51:09.525Z"
 brief: "A Map is a collection of elements, where each element is stored as a key: value pair. By this definition, it can seem similar to an Object, but while a Map…"
-coverImage: "https://cdn.hashnode.com/res/hashnode/image/upload/v1656883613870/-sjXWQzCR.png"
+coverImage: "https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/js-capsules-maps/cover.png"
 tags:
   - "2Articles1Week"
   - "JavaScript"

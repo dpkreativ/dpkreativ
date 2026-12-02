@@ -4,7 +4,7 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'cdn.hashnode.com',
+        hostname: 'nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com',
       },
     ],
   },

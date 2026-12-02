@@ -3,7 +3,7 @@ title: "Two Tailwind-Inspired Techniques for Vanilla CSS"
 slug: "two-tailwind-inspired-techniques-for-vanilla-css"
 publishedAt: "2024-11-25T10:58:59.338Z"
 brief: "I recently worked on a project with one of my trainees—a product landing page for a bag company. For this project, I decided to challenge myself by using…"
-coverImage: "https://cdn.hashnode.com/res/hashnode/image/upload/v1732532243257/5d863c71-a899-45f3-8384-cf7c4dc0ddd3.png"
+coverImage: "https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/two-tailwind-inspired-techniques-for-vanilla-css/cover.png"
 tags:
   - "CSS"
   - "Tailwind CSS"

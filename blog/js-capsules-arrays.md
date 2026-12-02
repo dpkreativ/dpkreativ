@@ -3,7 +3,7 @@ title: "JS Capsules: Arrays"
 slug: "js-capsules-arrays"
 publishedAt: "2022-01-04T07:37:34.627Z"
 brief: "An array is a data structure used to store a collection of elements in an ordered form. An array can store elements of different data types - strings…"
-coverImage: "https://cdn.hashnode.com/res/hashnode/image/upload/v1656877147335/a2OdNJUah.png"
+coverImage: "https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/js-capsules-arrays/cover.png"
 tags:
   - "JavaScript"
   - "Programming Tips"

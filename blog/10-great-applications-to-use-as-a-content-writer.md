@@ -3,7 +3,7 @@ title: "10 Great Applications To Use As A Content Writer"
 slug: "10-great-applications-to-use-as-a-content-writer"
 publishedAt: "2023-09-27T00:04:53.879Z"
 brief: "Getting your ideas across to your audience requires a lot of research, editing, and proofreading. Writing articles can be stressful and time-consuming…"
-coverImage: "https://cdn.hashnode.com/res/hashnode/image/stock/unsplash/cckf4TsHAuw/upload/753d2e2ea9ea36c54a7c2f9caca2252b.jpeg"
+coverImage: "https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/10-great-applications-to-use-as-a-content-writer/cover.jpg"
 tags:
   - "General Programming"
   - "content creation"

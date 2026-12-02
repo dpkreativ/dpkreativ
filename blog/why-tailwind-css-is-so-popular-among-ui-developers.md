@@ -3,7 +3,7 @@ title: "Why Tailwind CSS is so popular among UI developers"
 slug: "why-tailwind-css-is-so-popular-among-ui-developers"
 publishedAt: "2021-03-15T22:42:18.960Z"
 brief: "By reading this article, you will understand some of the benefits of using Tailwind CSS and why many design teams and UI developers prefer to use it over…"
-coverImage: "https://cdn.hashnode.com/res/hashnode/image/upload/v1615847457727/qFJF5Zxcc.png"
+coverImage: "https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/why-tailwind-css-is-so-popular-among-ui-developers/cover.png"
 tags:
   - "CSS"
   - "Tailwind CSS"

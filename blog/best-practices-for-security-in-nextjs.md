@@ -3,7 +3,7 @@ title: "Best Practices For Security In Next.Js"
 slug: "best-practices-for-security-in-nextjs"
 publishedAt: "2023-11-26T23:00:10.988Z"
 brief: "Next.js is a popular React framework that can be used to build high-performance and secure web applications. However, even Next.js applications are not…"
-coverImage: "https://cdn.hashnode.com/res/hashnode/image/upload/v1700980899675/acab64c1-a11c-42fe-86ad-071678d09249.jpeg"
+coverImage: "https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/best-practices-for-security-in-nextjs/cover.jpg"
 tags:
   - "General Programming"
   - "Security"
@@ -58,7 +58,7 @@ npm audit
 
 Once the scan is complete, it will generate a report detailing the vulnerabilities found in your project. The report categorizes vulnerabilities by severity levels (low, moderate, high, critical) and suggests remediating them.
 
-![npm audit](https://cdn.hashnode.com/res/hashnode/image/upload/v1700980898047/9374506f-8b7d-4898-a26c-1424b86ddd69.png)
+![npm audit](https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/best-practices-for-security-in-nextjs/image-01.png)
 
 **Dependabot**
 

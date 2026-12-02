@@ -3,7 +3,7 @@ title: "My Softicu Bootcamp Experience"
 slug: "my-softicu-bootcamp-experience"
 publishedAt: "2019-04-17T23:00:00.000Z"
 brief: "“Hi. I’m Divine. A graphic designer and web developer, I look forward to working with you...\" whenever I’m at a tech social event and I’m asked to…"
-coverImage: "https://cdn.hashnode.com/res/hashnode/image/upload/v1656930193511/lLHn6uS4z.png"
+coverImage: "https://nb7ne5kwj5xjvj6l.public.blob.vercel-storage.com/blog/my-softicu-bootcamp-experience/cover.png"
 tags: []
 readTimeInMinutes: 2
 canonicalUrl: "https://medium.com/@dpkreativ/learning-backend-development-88999b9ba1af"
