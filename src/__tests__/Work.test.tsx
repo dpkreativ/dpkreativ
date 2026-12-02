@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import Work from "@/app/work/work-client";
 import WorkProjectPage from "@/app/work/[id]/page";
 
@@ -25,24 +25,33 @@ jest.mock("gsap/ScrollTrigger", () => ({
 }));
 
 describe("Work Page", () => {
-  it("renders live previews for embeddable projects and external fallback for non-embeddable ones", () => {
-    render(<Work />);
+  it("renders project cards in the work grid without embedded previews", () => {
+    const { container } = render(<Work />);
 
+    expect(container.querySelector(".group\\/minibrowser")).toBeNull();
+    expect(container.querySelector("iframe")).toBeNull();
+    expect(screen.queryByRole("button", { name: /load live preview/i })).not.toBeInTheDocument();
+    expect(screen.queryByText(/does not allow embedded previews/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/preview unavailable/i)).not.toBeInTheDocument();
 
-    const crunchiesIframe = screen.getByTitle("Crunchies Online Live Site Preview");
-    expect(crunchiesIframe).toHaveAttribute("src", "https://crunchiesonline.com");
-    expect(crunchiesIframe.closest(".aspect-\\[3\\/4\\]")).toHaveClass("min-h-[440px]", "sm:aspect-[4/3]");
+    const crunchiesCard = screen
+      .getByRole("heading", { level: 2, name: "Crunchies Online" })
+      .closest("article")!;
+    const crunchiesLink = within(crunchiesCard).getByRole("link");
+    expect(crunchiesLink).toHaveAttribute("href", "/work/crunchies-online");
+    expect(crunchiesLink.querySelector("button")).toBeNull();
+    expect(within(crunchiesCard).getByText(/view case study/i)).toBeInTheDocument();
+    expect(
+      within(crunchiesCard).getByText(
+        /redesigned online ordering so Crunchies customers could choose delivery or pickup/i,
+      ),
+    ).toBeInTheDocument();
 
-    const bonjourIframe = screen.getByTitle("Bonjour Quick Bites Live Site Preview");
-    expect(bonjourIframe).toHaveAttribute("src", "https://bonjourquickbites.com");
-
-    expect(screen.queryByTitle("Grooovy Live Site Preview")).not.toBeInTheDocument();
-    expect(screen.getByText(/Grooovy does not allow embedded previews/i)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /open live site/i })).toHaveAttribute(
-      "href",
-      "https://grooovy.fun",
-    );
+    const grooovyCard = screen
+      .getByRole("heading", { level: 2, name: "Grooovy" })
+      .closest("article")!;
+    expect(within(grooovyCard).getByRole("link")).toHaveAttribute("href", "/work/grooovy");
+    expect(within(grooovyCard).getByText(/view case study/i)).toBeInTheDocument();
   });
 
   it("passes embeddable to MiniBrowserIframe on the project detail page", async () => {
@@ -71,13 +80,13 @@ describe("Work Page", () => {
     expect(outerGrid).toHaveClass("grid", "grid-cols-1");
 
     const visitLink = screen.getByRole("link", { name: /visit project website/i });
-    expect(visitLink).toHaveClass("w-full", "sm:w-auto");
-    expect(visitLink.querySelector("button")).toHaveClass(
+    expect(visitLink).toHaveClass(
       "w-full",
       "sm:w-auto",
       "!tracking-widest",
       "!whitespace-normal",
     );
+    expect(visitLink.querySelector("button")).toBeNull();
 
     const timelineCell = screen.getByText("[ TIMELINE ]").closest("div");
     expect(timelineCell).toHaveClass("min-w-0");
@@ -90,6 +99,10 @@ describe("Work Page", () => {
 
     const prevLink = screen.getByRole("link", { name: /previous case study/i });
     expect(prevLink.querySelector("div")).toHaveClass("flex-col", "lg:flex-row");
+
+    const nextLink = screen.getByRole("link", { name: /next case study/i });
+    expect(nextLink).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: /more projects/i })).not.toBeInTheDocument();
 
     const previewFrame = container.querySelector(".group\\/minibrowser");
     expect(previewFrame).toHaveClass("aspect-[3/4]", "sm:aspect-[16/9]", "min-h-[460px]");

@@ -412,33 +412,27 @@
   "navlinks": [
     {
       "id": 1,
-      "title": "Home",
-      "url": "/",
-      "icon": "ri-home-5-line"
-    },
-    {
-      "id": 2,
       "title": "About",
       "url": "/about",
       "icon": "ri-user-line"
     },
     {
-      "id": 3,
-      "title": "Work",
-      "url": "/work",
-      "icon": "ri-briefcase-line"
-    },
-    {
-      "id": 4,
+      "id": 2,
       "title": "Blog",
       "url": "/blog",
       "icon": "ri-quill-pen-line"
     },
     {
-      "id": 5,
+      "id": 3,
       "title": "Contact",
       "url": "/contact",
       "icon": "ri-contacts-line"
+    },
+    {
+      "id": 4,
+      "title": "Work",
+      "url": "/work",
+      "icon": "ri-briefcase-line"
     }
   ],
   "blogs": [

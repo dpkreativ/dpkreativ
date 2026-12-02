@@ -3,15 +3,15 @@ import {
   Space_Mono,
   Outfit,
   Momo_Trust_Display,
-  Give_You_Glory,
-  Geist,
 } from "next/font/google";
 import "./globals.css";
 import "remixicon/fonts/remixicon.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import JsonLd from "@/components/json-ld";
 import SmoothScroll from "@/components/smooth-scroll";
 import { ThemeProvider } from "@/components/theme-provider";
+import { getSiteGraphSchema } from "@/lib/structured-data";
 import { cn } from "@/lib/utils";
 import Script from "next/script";
 import {
@@ -22,8 +22,6 @@ import {
   SITE_TWITTER_HANDLE,
   SITE_URL,
 } from "@/lib/site";
-
-const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 const mono = Space_Mono({
   weight: ["400", "700"],
@@ -42,34 +40,14 @@ const display = Momo_Trust_Display({
   display: "swap",
   adjustFontFallback: false,
 });
-const script = Give_You_Glory({
-  weight: "400",
-  variable: "--font-script",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  alternates: {
-    canonical: "/",
-  },
   title: {
     default: SITE_TITLE,
     template: "%s | Divine Orji",
   },
   description: SITE_DESCRIPTION,
-  keywords: [
-    "Divine Orji",
-    "Software Engineer",
-    "Product Engineer",
-    "Frontend Engineer",
-    "Technical Writer",
-    "Next.js Developer",
-    "React Developer",
-    "The Kreativ Studio",
-    "Nigeria",
-    "Abia",
-  ],
   authors: [{ name: "Divine Orji", url: "https://github.com/dpkreativ" }],
   creator: "Divine Orji",
   openGraph: {
@@ -82,13 +60,13 @@ export const metadata: Metadata = {
     images: [
       {
         url: SITE_OG_IMAGE,
-        alt: "Divine Orji | Software Engineer",
+        alt: SITE_TITLE,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Divine Orji | Software Engineer",
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     creator: SITE_TWITTER_HANDLE,
     images: [SITE_OG_IMAGE],
@@ -122,9 +100,6 @@ export default function RootLayout({
         mono.variable,
         body.variable,
         display.variable,
-        script.variable,
-        geist.variable,
-        "font-sans",
       )}
       suppressHydrationWarning
     >
@@ -144,6 +119,7 @@ export default function RootLayout({
             })();
           `}
         </Script>
+        <JsonLd data={getSiteGraphSchema()} />
       </head>
         <body className="flex min-h-screen flex-col overflow-x-hidden bg-white font-body text-black antialiased transition-colors duration-300 selection:bg-zinc-800 selection:text-white dark:bg-[#111111] dark:text-white dark:selection:bg-zinc-200 dark:selection:text-black">
           <ThemeProvider>

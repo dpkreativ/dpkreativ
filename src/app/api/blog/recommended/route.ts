@@ -1,16 +1,15 @@
-import { fetchRecommendedPosts } from "@/lib/hashnode";
-import { HASHNODE_HOST } from "@/lib/site";
+import { getRecommendedPosts } from "@/lib/blog";
 import { type NextRequest, NextResponse } from "next/server";
 
 export async function GET(request: NextRequest) {
   const slug = request.nextUrl.searchParams.get("slug") ?? "";
   const tags = request.nextUrl.searchParams.getAll("tag").filter(Boolean);
 
-  if (!slug || tags.length === 0) {
+  if (!slug) {
     return NextResponse.json({ posts: [] });
   }
 
-  const posts = await fetchRecommendedPosts(HASHNODE_HOST, tags, slug);
+  const posts = getRecommendedPosts(tags, slug, 2);
 
   return NextResponse.json({ posts });
 }

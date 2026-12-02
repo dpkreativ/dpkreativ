@@ -1,5 +1,4 @@
-import { fetchPosts } from "@/lib/hashnode";
-import { HASHNODE_HOST } from "@/lib/site";
+import { getPostSummaries } from "@/lib/blog";
 import { type NextRequest, NextResponse } from "next/server";
 
 export async function GET(request: NextRequest) {
@@ -9,8 +8,7 @@ export async function GET(request: NextRequest) {
     ? Math.min(parsedLimit, 20)
     : 3;
 
-  const data = await fetchPosts(HASHNODE_HOST, limit);
-  const posts = data.publication.posts.edges.map((edge) => edge.node);
+  const posts = getPostSummaries(limit);
 
   return NextResponse.json({ posts });
 }

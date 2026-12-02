@@ -20,7 +20,7 @@ export default function Work() {
         <div className="border-b border-black/15 pb-8 text-left dark:border-white/15 md:pb-12">
           <div className="relative w-fit max-w-full">
             <SparkleBackground variant="layers" size={34} />
-            <h1 className="font-display text-[clamp(2.1rem,7vw,5rem)] sm:text-[clamp(2.5rem,7vw,5rem)] uppercase tracking-tighter leading-none">
+            <h1 className="font-display text-[clamp(2.1rem,7vw,5rem)] sm:text-[clamp(2.5rem,7vw,5rem)] tracking-tighter leading-[1.04]">
               Project portfolio
             </h1>
           </div>
@@ -38,10 +38,10 @@ export default function Work() {
             <ProjectCard
               key={project.slug}
               title={project.title}
+              summary={project.caseStudy?.headline ?? project.description[0]}
               tags={project.tags}
-              url={project.url}
-              embeddable={project.embeddable}
               brand={project.brand}
+              headingAs="h2"
               link={`/work/${project.slug}`}
             />
           ))}

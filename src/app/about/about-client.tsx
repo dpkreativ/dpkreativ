@@ -7,6 +7,7 @@ import {
   experience,
   languages,
   portraits,
+  projects,
   roleKicker,
   skills,
 } from "@/assets/data";
@@ -22,7 +23,6 @@ import { useGSAP } from "@gsap/react";
 import Link from "next/link";
 import { useMemo, useRef } from "react";
 import SparkleBackground from "@/components/sparkle-background";
-import { SITE_BLOG_URL } from "@/lib/site";
 
 const BLOG_PHRASE = "my blog";
 
@@ -38,12 +38,12 @@ function renderParagraphWithBlogLink(paragraph: string) {
   return (
     <>
       {before}
-      <a
-        href={SITE_BLOG_URL}
+      <Link
+        href="/blog"
         className="underline underline-offset-4 text-black transition-opacity hover:opacity-75 dark:text-white"
       >
         {BLOG_PHRASE}
-      </a>
+      </Link>
       {after}
     </>
   );
@@ -59,9 +59,21 @@ export default function About() {
 
   useGSAP(
     () => {
-      const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-      tl.from(".about-image", { scale: 0.96, opacity: 0, duration: 0.9 })
-        .from(".about-text", { y: 36, opacity: 0, duration: 0.7, stagger: 0.15 }, "-=0.4");
+      if (
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        return;
+      }
+
+      gsap.from(".about-text", {
+        y: 24,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.12,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+      });
     },
     { scope: container }
   );
@@ -87,7 +99,7 @@ export default function About() {
               <SparkleBackground variant="sparkle" size={34} />
               <SplitHeading
                 as="h1"
-                className="font-display text-3xl sm:text-6xl md:text-7xl uppercase tracking-tighter leading-[0.88] text-black dark:text-white"
+                className="font-display text-3xl sm:text-6xl md:text-7xl tracking-tighter leading-[1.02] text-black dark:text-white"
               >
                 About Me
               </SplitHeading>
@@ -149,6 +161,7 @@ export default function About() {
             <PortraitSlideshow
               images={portraits}
               alt="Divine Orji"
+              priority
               sizes="(max-width: 1024px) 100vw, 40vw"
               className="object-cover transition-all duration-700"
             />
@@ -166,7 +179,7 @@ export default function About() {
               <SparkleBackground variant="layers" size={28} />
               <SplitHeading
                 as="h2"
-                className="font-display text-2xl sm:text-3xl md:text-5xl uppercase tracking-tighter leading-none"
+                className="font-display text-2xl sm:text-3xl md:text-5xl tracking-tighter leading-[1.04]"
               >
                 Selected work
               </SplitHeading>
@@ -176,21 +189,59 @@ export default function About() {
             </Link>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
-            {content.selectedWork.map(({ title, url, summary }) => (
-              <article
-                key={title}
-                className="grid content-start gap-3 border border-black/15 bg-white p-6 dark:border-white/15 dark:bg-[#1a1a1a] md:p-8"
-              >
-                <h3 className="font-display text-xl sm:text-2xl uppercase tracking-tight">
-                  <a href={url} className="underline underline-offset-4">
-                    {title}
-                  </a>
-                </h3>
-                <p className="font-body text-base leading-relaxed text-[#111111]/80 dark:text-zinc-300">
-                  {summary}
-                </p>
-              </article>
-            ))}
+            {content.selectedWork.map(({ title, url, summary }) => {
+              const matchingProject = projects.find(
+                (project) => project.title.toLowerCase() === title.toLowerCase()
+              );
+
+              return (
+                <article
+                  key={title}
+                  className="grid content-start gap-3 border border-black/15 bg-white p-6 dark:border-white/15 dark:bg-[#1a1a1a] md:p-8"
+                >
+                  <h3 className="font-display text-xl sm:text-2xl tracking-tight">
+                    {matchingProject ? (
+                      <Link
+                        href={`/work/${matchingProject.slug}`}
+                        className="underline underline-offset-4"
+                      >
+                        {title}
+                      </Link>
+                    ) : (
+                      <a
+                        href={url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="underline underline-offset-4"
+                      >
+                        {title}
+                      </a>
+                    )}
+                  </h3>
+                  <p className="font-body text-base leading-relaxed text-[#111111]/80 dark:text-zinc-300">
+                    {summary}
+                  </p>
+                  {matchingProject && (
+                    <div className="flex flex-wrap items-center gap-4 pt-1 font-mono text-[11px] font-bold uppercase tracking-wider">
+                      <Link
+                        href={`/work/${matchingProject.slug}`}
+                        className="underline underline-offset-4 text-black transition-opacity hover:opacity-70 dark:text-white"
+                      >
+                        Case study
+                      </Link>
+                      <a
+                        href={url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-zinc-600 underline underline-offset-4 transition-opacity hover:opacity-70 dark:text-zinc-400"
+                      >
+                        Live site ↗
+                      </a>
+                    </div>
+                  )}
+                </article>
+              );
+            })}
           </div>
         </section>
 
@@ -200,7 +251,7 @@ export default function About() {
               <SparkleBackground variant="briefcase" size={28} />
               <SplitHeading
                 as="h2"
-                className="font-display text-2xl sm:text-3xl md:text-5xl uppercase tracking-tighter leading-none"
+                className="font-display text-2xl sm:text-3xl md:text-5xl tracking-tighter leading-[1.04]"
               >
                 Work experience
               </SplitHeading>
@@ -225,7 +276,7 @@ export default function About() {
                       </span>
                     </div>
 
-                    <h3 className="mt-2 font-display text-xl sm:text-2xl uppercase tracking-tight text-black dark:text-white">
+                    <h3 className="mt-2 font-display text-xl sm:text-2xl tracking-tight text-black dark:text-white">
                       {item.company}
                     </h3>
 
@@ -295,7 +346,7 @@ export default function About() {
             <div className="border-b border-black/10 pb-4 dark:border-white/10">
               <div className="relative w-fit max-w-full">
                 <SparkleBackground variant="gradcap" size={26} />
-                <RevealText as="h2" className="font-display text-xl sm:text-2xl md:text-3xl uppercase tracking-tight">
+                <RevealText as="h2" className="font-display text-xl sm:text-2xl md:text-3xl tracking-tight">
                   Education
                 </RevealText>
               </div>
@@ -304,7 +355,7 @@ export default function About() {
             <div className="grid gap-6">
               {education.map((item) => (
                 <div key={item.institution} className="grid gap-1.5">
-                  <p className="font-display text-xl uppercase tracking-tight text-black dark:text-white">
+                  <p className="font-display text-xl tracking-tight text-black dark:text-white">
                     {item.degree}
                   </p>
                   <p className="font-body text-base leading-relaxed text-[#111111]/75 dark:text-zinc-300">
@@ -321,7 +372,7 @@ export default function About() {
           {/* Credentials & Languages */}
           <article className="grid content-start gap-6 border border-black/15 bg-white p-6 dark:border-white/15 dark:bg-[#1a1a1a] md:p-8">
             <div className="border-b border-black/10 pb-4 dark:border-white/10">
-              <RevealText as="h2" className="font-display text-xl sm:text-2xl md:text-3xl uppercase tracking-tight">
+              <RevealText as="h2" className="font-display text-xl sm:text-2xl md:text-3xl tracking-tight">
                 Credentials and languages
               </RevealText>
             </div>

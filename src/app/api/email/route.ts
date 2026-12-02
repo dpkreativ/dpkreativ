@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
     body { font-family: 'Courier New', Courier, monospace; background-color: #f0f0f0; padding: 20px; color: #111111; }
     .container { max-width: 600px; margin: 0 auto; background: #ffffff; border: 4px solid #111111; }
     .header { background: #E5E7EB; border-bottom: 4px solid #111111; padding: 30px; }
-    .header h1 { font-size: 32px; margin: 0; text-transform: uppercase; letter-spacing: -2px; line-height: 0.9; }
+    .header h1 { font-size: 32px; margin: 0; letter-spacing: -1px; line-height: 1.05; }
     .section { padding: 30px; border-bottom: 4px solid #111111; }
     .section-title { font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; color: #666; margin-bottom: 20px; }
     .tier-badge { display: inline-block; background: #111111; border: 2px solid #111111; padding: 5px 15px; font-weight: bold; margin-bottom: 10px; color: #ffffff; }

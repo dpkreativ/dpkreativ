@@ -24,6 +24,21 @@ export function addSplitTextReveal(
     yPercent = 110,
   }: SplitRevealOptions = {},
 ) {
+  if (
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return () => undefined;
+  }
+
+  const targetEl = target instanceof HTMLElement ? target : null;
+  const originalText = targetEl?.textContent?.trim() ?? "";
+  const hadAriaLabel = targetEl?.hasAttribute("aria-label") ?? false;
+
+  if (targetEl && originalText && !hadAriaLabel) {
+    targetEl.setAttribute("aria-label", originalText);
+  }
+
   // Split into lines first
   const parentSplit = new SplitText(target, {
     type: "lines",
@@ -34,6 +49,7 @@ export function addSplitTextReveal(
   const revertFns: (() => void)[] = [];
 
   parentSplit.lines.forEach((line, lineIndex) => {
+    line.setAttribute("aria-hidden", "true");
     // Get the text content and manually split into words
     const text = line.textContent || "";
     const words = text.split(/(\s+)/).filter(Boolean);
@@ -92,5 +108,8 @@ export function addSplitTextReveal(
   return () => {
     revertFns.reverse().forEach((revert) => revert());
     parentSplit.revert();
+    if (targetEl && !hadAriaLabel) {
+      targetEl.removeAttribute("aria-label");
+    }
   };
 }

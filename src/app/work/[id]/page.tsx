@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { projects, type Project } from "@/assets/data";
-import Button from "@/components/button";
+import { getButtonClassName } from "@/components/button";
 import FloatingBackLink from "@/components/floating-back-link";
-import MoreWorkRecommendations from "@/components/more-work-recommendations";
 import SplitHeading from "@/components/split-heading";
 import MiniBrowserIframe from "@/components/mini-browser-iframe";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import React from "react";
-import { SITE_OG_IMAGE, SITE_URL } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
+import { getProjectSchema } from "@/lib/structured-data";
+import JsonLd from "@/components/json-ld";
 import SparkleBackground from "@/components/sparkle-background";
 
 type PageProps = {
@@ -43,25 +44,19 @@ export async function generateMetadata({
 
   if (!project) return {};
 
-  return {
+  const description =
+    project.caseStudy.headline.length >= 90
+      ? project.caseStudy.headline
+      : project.description[0]?.length >= 100 && project.description[0].length <= 160
+        ? project.description[0]
+        : `${project.caseStudy.headline} Built with ${project.stack.join(", ")}.`;
+
+  return buildPageMetadata({
     title: project.title,
-    description: project.caseStudy.headline,
-    alternates: {
-      canonical: `/work/${project.slug}`,
-    },
-    openGraph: {
-      url: `${SITE_URL}/work/${project.slug}`,
-      title: `${project.title} | Divine Orji`,
-      description: project.caseStudy.headline,
-      images: [SITE_OG_IMAGE],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${project.title} | Divine Orji`,
-      description: project.caseStudy.headline,
-      images: [SITE_OG_IMAGE],
-    },
-  };
+    description,
+    path: `/work/${project.slug}`,
+    imageAlt: `${project.title} — case study by Divine Orji`,
+  });
 }
 
 export default async function Page({ params }: PageProps) {
@@ -74,7 +69,6 @@ export default async function Page({ params }: PageProps) {
 
   const liveUrl = normalizeUrl(project.url);
   const githubUrl = normalizeUrl(project.github);
-  const relatedProjects = projects.filter((entry) => entry.slug !== project.slug);
 
   // Next / Previous navigation calculation
   const currentIndex = projects.findIndex((p) => p.slug === project.slug);
@@ -124,7 +118,9 @@ export default async function Page({ params }: PageProps) {
       : "w-full aspect-[3/4] sm:aspect-[16/9] min-h-[460px] sm:min-h-[460px] lg:min-h-[640px]";
 
   return (
-    <main className="flex-1 w-full min-w-0 flex flex-col pt-[72px] sm:pt-[84px] bg-white text-[#111111] dark:bg-[#111111] dark:text-white">
+    <>
+      <JsonLd data={getProjectSchema(project)} />
+      <main className="flex-1 w-full min-w-0 flex flex-col pt-[72px] sm:pt-[84px] bg-white text-[#111111] dark:bg-[#111111] dark:text-white">
       <div
         className="fixed inset-0 opacity-[0.03] dark:opacity-[0.05] pointer-events-none -z-10"
         style={{
@@ -145,7 +141,7 @@ export default async function Page({ params }: PageProps) {
                 <SparkleBackground variant="lightning" size={34} />
                 <SplitHeading
                   as="h1"
-                  className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl uppercase tracking-tighter leading-[0.98] sm:leading-[0.92] md:leading-[0.88] text-black dark:text-white break-words"
+                  className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tighter leading-[1.04] sm:leading-[1.02] text-black dark:text-white break-words"
                 >
                   {project.title}
                 </SplitHeading>
@@ -170,20 +166,30 @@ export default async function Page({ params }: PageProps) {
             {(liveUrl || githubUrl) && (
               <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:gap-4 sm:pt-4">
                 {liveUrl ? (
-                  <a href={liveUrl} target="_blank" rel="noreferrer" className="w-full sm:w-auto">
-                    <Button className="w-full sm:w-auto !whitespace-normal text-center !px-5 sm:!px-6 !py-3 !text-[11px] sm:!text-xs font-mono font-bold !tracking-widest uppercase">
-                      <span>Visit project website</span>
-                      <i className="ri-external-link-line shrink-0" />
-                    </Button>
+                  <a
+                    href={liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={getButtonClassName(
+                      "w-full sm:w-auto gap-2 !whitespace-normal text-center !px-5 sm:!px-6 !py-3 !text-[11px] sm:!text-xs font-mono font-bold !tracking-widest uppercase",
+                    )}
+                  >
+                    <span>Visit project website</span>
+                    <i aria-hidden="true" className="ri-external-link-line shrink-0" />
                   </a>
                 ) : null}
 
                 {githubUrl ? (
-                  <a href={githubUrl} target="_blank" rel="noreferrer" className="w-full sm:w-auto">
-                    <Button className="w-full sm:w-auto !whitespace-normal text-center !bg-white !text-black dark:!bg-black dark:!text-white !border-black dark:!border-white/20 hover:!bg-zinc-100 dark:hover:!bg-zinc-900 !px-5 sm:!px-6 !py-3 !text-[11px] sm:!text-xs font-mono font-bold !tracking-widest uppercase">
-                      <span>View source on GitHub</span>
-                      <i className="ri-github-line shrink-0" />
-                    </Button>
+                  <a
+                    href={githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={getButtonClassName(
+                      "w-full sm:w-auto gap-2 !whitespace-normal text-center !bg-white !text-black dark:!bg-black dark:!text-white !border-black dark:!border-white/20 hover:!bg-zinc-100 dark:hover:!bg-zinc-900 !px-5 sm:!px-6 !py-3 !text-[11px] sm:!text-xs font-mono font-bold !tracking-widest uppercase",
+                    )}
+                  >
+                    <span>View source on GitHub</span>
+                    <i aria-hidden="true" className="ri-github-line shrink-0" />
                   </a>
                 ) : null}
               </div>
@@ -197,7 +203,7 @@ export default async function Page({ params }: PageProps) {
                 <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500 dark:text-zinc-400 font-bold">
                   Client
                 </p>
-                <p className="font-display text-xl sm:text-2xl uppercase tracking-tight text-black dark:text-white break-words">
+                <p className="font-display text-xl sm:text-2xl tracking-tight text-black dark:text-white break-words">
                   {project.client}
                 </p>
               </div>
@@ -264,7 +270,7 @@ export default async function Page({ params }: PageProps) {
               <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 font-bold">
                 {metric.label}
               </span>
-              <span className="font-display text-base sm:text-xl lg:text-2xl uppercase tracking-tight leading-tight text-black dark:text-white break-words">
+              <span className="font-display text-base sm:text-xl lg:text-2xl tracking-tight leading-tight text-black dark:text-white break-words">
                 {metric.value}
               </span>
             </div>
@@ -297,7 +303,7 @@ export default async function Page({ params }: PageProps) {
                 <SparkleBackground variant="target" size={26} />
                 <SplitHeading
                   as="h2"
-                  className="font-display text-2xl sm:text-3xl md:text-4xl uppercase tracking-tighter leading-[1.08] sm:leading-none break-words"
+                  className="font-display text-2xl sm:text-3xl md:text-4xl tracking-tighter leading-[1.08] sm:leading-[1.04] break-words"
                 >
                   About the project
                 </SplitHeading>
@@ -315,7 +321,7 @@ export default async function Page({ params }: PageProps) {
             <article className="grid min-w-0 grid-cols-1 gap-5 border border-black/15 bg-white p-5 sm:p-6 dark:border-white/15 dark:bg-[#0A0A0A] md:p-10">
               <SplitHeading
                 as="h2"
-                className="font-display text-2xl sm:text-3xl md:text-4xl uppercase tracking-tighter leading-[1.08] sm:leading-none break-words"
+                className="font-display text-2xl sm:text-3xl md:text-4xl tracking-tighter leading-[1.08] sm:leading-[1.04] break-words"
               >
                 Project goals
               </SplitHeading>
@@ -343,7 +349,7 @@ export default async function Page({ params }: PageProps) {
                   <SparkleBackground variant="terminal" size={28} />
                   <SplitHeading
                     as="h2"
-                    className="font-display text-2xl sm:text-3xl md:text-5xl uppercase tracking-tighter leading-[1.08] sm:leading-none break-words"
+                    className="font-display text-2xl sm:text-3xl md:text-5xl tracking-tighter leading-[1.08] sm:leading-[1.04] break-words"
                   >
                     How I approached the project
                   </SplitHeading>
@@ -362,7 +368,7 @@ export default async function Page({ params }: PageProps) {
                       {step.eyebrow}
                     </p>
 
-                    <h3 className="mt-3 sm:mt-4 font-display text-lg sm:text-2xl uppercase tracking-tight leading-snug text-black dark:text-white break-words">
+                    <h3 className="mt-3 sm:mt-4 font-display text-lg sm:text-2xl tracking-tight leading-snug text-black dark:text-white break-words">
                       {step.title}
                     </h3>
 
@@ -387,7 +393,7 @@ export default async function Page({ params }: PageProps) {
                   <SparkleBackground variant="trophy" size={28} />
                   <SplitHeading
                     as="h2"
-                    className="font-display text-2xl sm:text-3xl md:text-5xl uppercase tracking-tighter leading-[1.08] sm:leading-none break-words"
+                    className="font-display text-2xl sm:text-3xl md:text-5xl tracking-tighter leading-[1.08] sm:leading-[1.04] break-words"
                   >
                     Project results
                   </SplitHeading>
@@ -416,7 +422,7 @@ export default async function Page({ params }: PageProps) {
         {/* Engineering Reflection */}
         {project.caseStudy.reflection && (
           <section className="min-w-0 border border-black/15 bg-black/[0.02] p-5 sm:p-8 dark:border-white/15 dark:bg-white/[0.02] md:p-12">
-            <p className="font-display text-lg sm:text-2xl md:text-3xl uppercase tracking-tight leading-snug text-black dark:text-white break-words">
+            <p className="font-display text-lg sm:text-2xl md:text-3xl tracking-tight leading-snug text-black dark:text-white break-words">
               {project.caseStudy.reflection}
             </p>
           </section>
@@ -432,7 +438,7 @@ export default async function Page({ params }: PageProps) {
               &larr; PREVIOUS CASE STUDY
             </span>
             <div className="mt-2.5 sm:mt-3 flex flex-col gap-1 lg:flex-row lg:items-baseline lg:justify-between lg:gap-4">
-              <span className="font-display text-xl sm:text-2xl uppercase tracking-tight leading-tight text-black dark:text-white break-words">
+              <span className="font-display text-xl sm:text-2xl tracking-tight leading-tight text-black dark:text-white break-words">
                 {prevProject.title}
               </span>
               <span className="shrink-0 font-mono text-[11px] sm:text-xs uppercase text-zinc-500 dark:text-zinc-400">
@@ -449,7 +455,7 @@ export default async function Page({ params }: PageProps) {
               NEXT CASE STUDY &rarr;
             </span>
             <div className="mt-2.5 sm:mt-3 flex flex-col gap-1 sm:items-end lg:flex-row-reverse lg:items-baseline lg:justify-between lg:gap-4">
-              <span className="font-display text-xl sm:text-2xl uppercase tracking-tight leading-tight text-black dark:text-white break-words">
+              <span className="font-display text-xl sm:text-2xl tracking-tight leading-tight text-black dark:text-white break-words">
                 {nextProject.title}
               </span>
               <span className="shrink-0 font-mono text-[11px] sm:text-xs uppercase text-zinc-500 dark:text-zinc-400">
@@ -458,26 +464,8 @@ export default async function Page({ params }: PageProps) {
             </div>
           </Link>
         </section>
-
-        {/* More Work Archive */}
-        <section className="grid min-w-0 grid-cols-1 gap-6 sm:gap-8 pt-4 sm:pt-6">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 border-b border-black/15 pb-5 sm:pb-6 dark:border-white/15">
-            <div className="pr-4 sm:pr-12">
-              <div className="relative w-fit max-w-full">
-                <SparkleBackground variant="layers" size={28} />
-                <SplitHeading
-                  as="h2"
-                  className="font-display text-2xl sm:text-3xl md:text-5xl uppercase tracking-tighter leading-[1.08] sm:leading-none break-words"
-                >
-                  More projects
-                </SplitHeading>
-              </div>
-            </div>
-          </div>
-
-          <MoreWorkRecommendations projects={relatedProjects} seed={project.slug} />
-        </section>
       </div>
     </main>
+    </>
   );
 }

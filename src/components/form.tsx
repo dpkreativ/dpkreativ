@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useForm, SubmitHandler } from "react-hook-form";
-import Button from "./button";
+import Button, { getButtonClassName } from "./button";
 import { sendEmail } from "@/utils/send-email";
 import Link from "next/link";
 import { useRef } from "react";
@@ -22,16 +22,17 @@ export type FormInputs = {
 function SuccessMessage() {
   return (
     <div className="text-center grid gap-6 p-6 md:p-10 bg-white dark:bg-[#0A0A0A] border border-black/15 dark:border-white/15 max-w-2xl mx-auto">
-      <h2 className="text-2xl sm:text-3xl md:text-5xl font-display uppercase tracking-tighter text-black dark:text-white leading-none">
+      <h2 className="text-2xl sm:text-3xl md:text-5xl font-display tracking-tighter text-black dark:text-white leading-[1.04]">
         Thanks for getting in touch
       </h2>
       <p className="text-zinc-600 dark:text-zinc-400 text-base md:text-lg font-body leading-relaxed">
         I’ll review your brief and follow up about next steps.
       </p>
-      <Link href="/" className="mx-auto mt-2">
-        <Button className="!px-8 !py-3 !text-xs font-mono font-bold tracking-widest uppercase">
-          <span>Return home</span>
-        </Button>
+      <Link
+        href="/"
+        className={getButtonClassName("mx-auto mt-2 !px-8 !py-3 !text-xs font-mono font-bold tracking-widest uppercase")}
+      >
+        <span>Return home</span>
       </Link>
     </div>
   );
