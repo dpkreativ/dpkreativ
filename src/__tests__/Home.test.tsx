@@ -32,8 +32,11 @@ jest.mock('gsap/ScrollTrigger', () => ({
 describe('Home Page', () => {
   it('renders hero section', () => {
     render(<Home />);
-    const heading = screen.getByRole('heading', { level: 1, name: 'Web apps for businesses' });
+    const heading = screen.getByRole('heading', { level: 1, name: 'Apps for businesses' });
     expect(heading).toBeInTheDocument();
+    expect(
+      screen.getByText("Hi, I'm Divine Orji. I build apps that help businesses run smoothly.")
+    ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'See featured projects' })).toHaveAttribute('href', '#featured-projects');
   });
 

@@ -73,12 +73,12 @@ export default function HomeClient({
                 className="right-1 mt-1.5 sm:-right-6 sm:-mt-1"
               />
               <h1 className="hero-headline font-display text-[clamp(3rem,14vw,3.5rem)] leading-[1.02] tracking-[-0.04em] text-[#111111] dark:text-white sm:text-[clamp(3.5rem,8vw,6.5rem)]">
-                Web apps for businesses
+                Apps for businesses
               </h1>
             </div>
 
             <p className="hero-subhead mt-6 max-w-xl font-body text-base leading-relaxed text-[#111111]/75 dark:text-white/75 md:text-lg">
-              {"Hi, I'm Divine Orji. I build web apps that help businesses run smoothly."}
+              {"Hi, I'm Divine Orji. I build apps that help businesses run smoothly."}
             </p>
 
             <div className="hero-cta mt-8 flex flex-wrap items-center gap-4">
