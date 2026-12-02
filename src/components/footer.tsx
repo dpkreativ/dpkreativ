@@ -19,7 +19,7 @@ export default function Footer() {
     {
       title: "Navigate",
       links: navlinks
-        .filter((l) => ["Home", "About", "Work"].includes(l.title))
+        .filter((l) => ["About", "Work"].includes(l.title))
         .map((link) => ({ ...link, external: false })),
     },
     {

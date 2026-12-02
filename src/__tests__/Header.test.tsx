@@ -47,13 +47,14 @@ describe('Header', () => {
     expect(screen.getByAltText(/Divine's logo/i)).toBeInTheDocument();
   });
 
-  it('contains navigation links in alphabetical order', () => {
+  it('contains navigation links in alphabetical order without Home or Contact', () => {
     const { container } = render(<Header />);
     // Links are always in DOM now, just hidden.
     const navLinks = Array.from(container.querySelectorAll('nav a')).map(link => link.textContent);
-    expect(navLinks).toEqual(['About', 'Blog', 'Home', 'Work']);
+    expect(navLinks).toEqual(['About', 'Blog', 'Work']);
 
     const links = screen.getAllByRole('link');
+    expect(links.some(link => link.textContent === 'Home')).toBeFalsy();
     // Contact nav link is removed in favor of GET IN TOUCH CTA
     expect(links.some(link => link.textContent === 'Contact')).toBeFalsy();
     expect(links.some(link => link.getAttribute('href') === '/contact')).toBeTruthy();

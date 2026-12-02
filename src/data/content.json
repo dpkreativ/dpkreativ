@@ -430,12 +430,6 @@
     },
     {
       "id": 4,
-      "title": "Home",
-      "url": "/",
-      "icon": "ri-home-5-line"
-    },
-    {
-      "id": 5,
       "title": "Work",
       "url": "/work",
       "icon": "ri-briefcase-line"
