@@ -78,8 +78,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     post.sourceUrl && post.sourceUrl !== primaryCanonicalUrl ? post.sourceUrl : null;
 
   return (
-    <main className="flex-1 w-full flex flex-col pt-[84px]">
-      <article className="mx-auto w-full min-w-0 max-w-5xl px-6 py-16 md:px-12 md:py-24">
+    <main className="flex-1 w-full flex flex-col pt-[72px] sm:pt-[84px]">
+      <article className="mx-auto w-full min-w-0 max-w-5xl px-6 pb-16 pt-4 sm:pt-6 md:px-12 md:pb-24 md:pt-8">
         <BlogArchiveButton />
 
         <header className="mb-12 md:mb-16 space-y-6">
