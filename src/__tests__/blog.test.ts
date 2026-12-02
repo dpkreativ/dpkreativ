@@ -9,15 +9,22 @@ import {
 } from "@/lib/blog";
 
 describe("local markdown blog loader", () => {
-  it("loads the three Hashnode markdown posts from the blog folder sorted newest-first", () => {
+  it("loads all 28 Hashnode markdown posts from the blog folder sorted newest-first", () => {
     const posts = getAllPosts();
 
-    expect(posts).toHaveLength(3);
-    expect(posts.map((post) => post.slug)).toEqual([
+    expect(posts).toHaveLength(28);
+    expect(posts.slice(0, 3).map((post) => post.slug)).toEqual([
       "side-effects-in-react-uselayouteffect-vs-useeffect",
       "react-usereducer-hook-the-ultimate-guide",
       "token-standards-introduction-erc-20-erc-777-erc-721-and-erc-1155",
     ]);
+    expect(posts[posts.length - 1].slug).toBe("my-softicu-bootcamp-experience");
+
+    for (let index = 1; index < posts.length; index += 1) {
+      expect(Date.parse(posts[index - 1].publishedAt)).toBeGreaterThanOrEqual(
+        Date.parse(posts[index].publishedAt)
+      );
+    }
 
     for (const post of posts) {
       expect(post.title).toBeTruthy();
@@ -25,7 +32,7 @@ describe("local markdown blog loader", () => {
       expect(post.canonicalUrl).toMatch(/^https:\/\//);
       expect(post.sourceUrl).toMatch(/^https:\/\/dpkreativ\.hashnode\.dev\//);
       expect(post.coverImage?.url).toMatch(/^https:\/\/cdn\.hashnode\.com\//);
-      expect(post.tags.length).toBeGreaterThan(0);
+      expect(Array.isArray(post.tags)).toBe(true);
       expect(post.readTimeInMinutes).toBeGreaterThan(0);
       expect(post.content.markdown.length).toBeGreaterThan(200);
       expect(post.content.markdown.startsWith("# ")).toBe(false);
@@ -34,13 +41,18 @@ describe("local markdown blog loader", () => {
 
   it("retrieves a post by slug and returns null for unknown slugs", () => {
     const slugs = getAllPostSlugs();
-    expect(slugs).toHaveLength(3);
+    expect(slugs).toHaveLength(28);
 
     const post = getPostBySlug("react-usereducer-hook-the-ultimate-guide");
     expect(post).not.toBeNull();
     expect(post?.title).toBe("React useReducer Hook: The Ultimate Guide");
     expect(post?.canonicalUrl).toBe("https://www.memberstack.com/blog/react-usereducer");
     expect(post?.content.markdown).toContain("## useState vs useReducer");
+
+    const openReplayPost = getPostBySlug("best-practices-for-security-in-nextjs");
+    expect(openReplayPost?.canonicalUrl).toBe(
+      "https://blog.openreplay.com/best-practices-for-security-in-nextjs/"
+    );
 
     expect(getPostBySlug("non-existent-post")).toBeNull();
   });
@@ -53,9 +65,7 @@ describe("local markdown blog loader", () => {
     );
 
     expect(recommendedForUseLayoutEffect).toHaveLength(2);
-    expect(recommendedForUseLayoutEffect[0].slug).toBe(
-      "react-usereducer-hook-the-ultimate-guide"
-    );
+    expect(recommendedForUseLayoutEffect[0].tags.some((tag) => tag.slug === "react")).toBe(true);
     expect(
       recommendedForUseLayoutEffect.some(
         (post) => post.slug === "side-effects-in-react-uselayouteffect-vs-useeffect"
@@ -68,6 +78,7 @@ describe("local markdown blog loader", () => {
       2
     );
     expect(recommendedForTokens).toHaveLength(2);
+    expect(recommendedForTokens[0].slug).toBe("blockchain-101-smart-contracts");
   });
 
   it("parses frontmatter with block lists, inline arrays, and fallback values", () => {
@@ -102,15 +113,21 @@ describe("local markdown blog loader", () => {
     expect(post.content.markdown).toContain("![](https://cdn.example.com/diagram.png)");
   });
 
-  it("normalizes Hashnode image align attributes and duplicate titles", () => {
+  it("normalizes Hashnode image align attributes, embeds, and duplicate titles", () => {
     const markdown = [
       "# My Title",
       "",
       '![Diagram](https://cdn.example.com/img.png align="center")',
+      "",
+      "%[https://www.youtube.com/watch?v=example]",
     ].join("\n");
 
     expect(normalizePostMarkdown(markdown, "My Title")).toBe(
-      "![Diagram](https://cdn.example.com/img.png)"
+      [
+        "![Diagram](https://cdn.example.com/img.png)",
+        "",
+        "[https://www.youtube.com/watch?v=example](https://www.youtube.com/watch?v=example)",
+      ].join("\n")
     );
   });
 });

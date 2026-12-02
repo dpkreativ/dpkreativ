@@ -187,10 +187,12 @@ export function normalizePostMarkdown(markdown: string, title?: string): string 
     }
   }
 
-  return normalized.replace(
-    /!\[([^\]]*)\]\(([^)\s]+)(?:\s+[\w:-]+=(?:"[^"]*"|'[^']*'))+\)/g,
-    "![$1]($2)"
-  );
+  return normalized
+    .replace(
+      /!\[([^\]]*)\]\(([^)\s]+)(?:\s+[\w:-]+=(?:"[^"]*"|'[^']*'))+\)/g,
+      "![$1]($2)"
+    )
+    .replace(/%\[(https?:\/\/[^\]\s]+)\]/g, "[$1]($1)");
 }
 
 function estimateReadTimeInMinutes(markdown: string): number {
