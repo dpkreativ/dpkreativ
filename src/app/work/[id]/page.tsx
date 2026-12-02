@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { projects, type Project } from "@/assets/data";
 import { getButtonClassName } from "@/components/button";
 import FloatingBackLink from "@/components/floating-back-link";
-import MoreWorkRecommendations from "@/components/more-work-recommendations";
 import SplitHeading from "@/components/split-heading";
 import MiniBrowserIframe from "@/components/mini-browser-iframe";
 import Link from "next/link";
@@ -70,7 +69,6 @@ export default async function Page({ params }: PageProps) {
 
   const liveUrl = normalizeUrl(project.url);
   const githubUrl = normalizeUrl(project.github);
-  const relatedProjects = projects.filter((entry) => entry.slug !== project.slug);
 
   // Next / Previous navigation calculation
   const currentIndex = projects.findIndex((p) => p.slug === project.slug);
@@ -465,25 +463,6 @@ export default async function Page({ params }: PageProps) {
               </span>
             </div>
           </Link>
-        </section>
-
-        {/* More Work Archive */}
-        <section className="grid min-w-0 grid-cols-1 gap-6 sm:gap-8 pt-4 sm:pt-6">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 border-b border-black/15 pb-5 sm:pb-6 dark:border-white/15">
-            <div className="pr-4 sm:pr-12">
-              <div className="relative w-fit max-w-full">
-                <SparkleBackground variant="layers" size={28} />
-                <SplitHeading
-                  as="h2"
-                  className="font-display text-2xl sm:text-3xl md:text-5xl uppercase tracking-tighter leading-[1.08] sm:leading-none break-words"
-                >
-                  More projects
-                </SplitHeading>
-              </div>
-            </div>
-          </div>
-
-          <MoreWorkRecommendations projects={relatedProjects} seed={project.slug} />
         </section>
       </div>
     </main>

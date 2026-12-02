@@ -95,6 +95,10 @@ describe("Work Page", () => {
     const prevLink = screen.getByRole("link", { name: /previous case study/i });
     expect(prevLink.querySelector("div")).toHaveClass("flex-col", "lg:flex-row");
 
+    const nextLink = screen.getByRole("link", { name: /next case study/i });
+    expect(nextLink).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: /more projects/i })).not.toBeInTheDocument();
+
     const previewFrame = container.querySelector(".group\\/minibrowser");
     expect(previewFrame).toHaveClass("aspect-[3/4]", "sm:aspect-[16/9]", "min-h-[460px]");
     expect(screen.queryByRole("button", { name: /capture/i })).not.toBeInTheDocument();
