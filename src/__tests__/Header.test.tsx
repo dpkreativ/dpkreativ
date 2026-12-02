@@ -59,4 +59,29 @@ describe('Header', () => {
     expect(links.some(link => link.textContent === 'Contact')).toBeFalsy();
     expect(links.some(link => link.getAttribute('href') === '/contact')).toBeTruthy();
   });
+
+  it('positions logo on the left, nav links on the right, and mobile menu button on the far right', () => {
+    const { container } = render(<Header />);
+    const headerRow = container.querySelector('header > div');
+    expect(headerRow).not.toBeNull();
+
+    const sections = Array.from(headerRow!.children);
+    expect(sections).toHaveLength(2);
+
+    const [leftSection, rightSection] = sections;
+    const logo = screen.getByAltText(/Divine's logo/i);
+    const nav = container.querySelector('nav');
+    const themeToggle = screen.getByRole('button', { name: /Toggle dark mode/i });
+    const menuButton = screen.getByRole('button', { name: /Toggle menu/i });
+
+    expect(leftSection).toContainElement(logo);
+    expect(rightSection).toContainElement(nav);
+    expect(rightSection).toContainElement(themeToggle);
+    expect(rightSection).toContainElement(menuButton);
+
+    // Logo comes before nav, nav comes before theme toggle, and mobile menu button is last (far right)
+    expect(logo.compareDocumentPosition(nav!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(nav!.compareDocumentPosition(themeToggle) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(themeToggle.compareDocumentPosition(menuButton) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
 });
