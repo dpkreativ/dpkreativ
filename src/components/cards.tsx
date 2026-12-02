@@ -1,17 +1,14 @@
 import { ArrowIcon } from "@/assets/icons";
-import MiniBrowserIframe from "@/components/mini-browser-iframe";
 import ProjectBrandMark from "@/components/project-brand-mark";
 import RevealText from "@/components/reveal-text";
 import Link from "next/link";
 
 type ProjectProps = {
   title: string;
+  summary?: string;
   tags?: string[];
-  url: string;
-  embeddable: boolean;
   link: string;
   headingAs?: "h2" | "h3";
-  liveLoading?: "lazy" | "eager" | "deferred" | "click";
   brand?: {
     image: string;
     title: string;
@@ -23,27 +20,15 @@ type ProjectProps = {
 
 export function ProjectCard({
   title,
+  summary,
   tags,
-  url,
-  embeddable,
   link,
   brand,
   headingAs = "h3",
-  liveLoading = "click",
 }: ProjectProps) {
   return (
-    <article className="flex min-w-0 w-full flex-col overflow-hidden border border-black/10 bg-white/80 transition-colors focus-within:border-black/40 hover:border-black/40 dark:border-white/10 dark:bg-white/[0.04] dark:focus-within:border-white/40 dark:hover:border-white/40">
-      <MiniBrowserIframe
-        url={url}
-        title={title}
-        embeddable={embeddable}
-        brand={brand}
-        liveLoading={liveLoading}
-        containerClassName="aspect-[3/4] min-h-[440px] sm:aspect-[4/3] sm:min-h-0 w-full border-0 border-b"
-        showCrosshairs={false}
-      />
-
-      <Link href={link} className="group flex min-w-0 flex-1 flex-col gap-4 p-4 sm:p-6">
+    <article className="flex min-w-0 w-full flex-col overflow-hidden border border-black/10 bg-white/80 transition-all duration-300 hover:-translate-y-1 focus-within:border-black/40 hover:border-black/40 dark:border-white/10 dark:bg-white/[0.04] dark:focus-within:border-white/40 dark:hover:border-white/40 dark:hover:bg-white/[0.06]">
+      <Link href={link} className="group flex min-w-0 flex-1 flex-col gap-5 p-5 sm:p-6">
         <div className="flex justify-between gap-3 items-start">
           <div className="flex items-center gap-3 min-w-0">
             <ProjectBrandMark brand={brand} fallback={title} />
@@ -61,8 +46,13 @@ export function ProjectCard({
             <ArrowIcon />
           </span>
         </div>
+        {summary && (
+          <p className="font-body text-sm leading-7 text-black/70 dark:text-white/75">
+            {summary}
+          </p>
+        )}
         {tags && (
-          <div className="flex flex-wrap gap-2 font-mono text-[10px] font-bold uppercase sm:text-xs">
+          <div className="mt-auto flex flex-wrap gap-2 pt-1 font-mono text-[10px] font-bold uppercase sm:text-xs">
             {tags.map((tag) => (
               <span
                 key={tag}

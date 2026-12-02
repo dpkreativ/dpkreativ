@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import Work from "@/app/work/work-client";
 import WorkProjectPage from "@/app/work/[id]/page";
 
@@ -25,28 +25,32 @@ jest.mock("gsap/ScrollTrigger", () => ({
 }));
 
 describe("Work Page", () => {
-  it("renders click-to-load facades for embeddable projects and external fallback for non-embeddable ones", () => {
-    render(<Work />);
+  it("renders project cards in the work grid without embedded previews", () => {
+    const { container } = render(<Work />);
 
+    expect(container.querySelector(".group\\/minibrowser")).toBeNull();
+    expect(container.querySelector("iframe")).toBeNull();
+    expect(screen.queryByRole("button", { name: /load live preview/i })).not.toBeInTheDocument();
+    expect(screen.queryByText(/does not allow embedded previews/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/preview unavailable/i)).not.toBeInTheDocument();
-    expect(screen.queryByTitle("Crunchies Online Live Site Preview")).not.toBeInTheDocument();
-    expect(screen.queryByTitle("Bonjour Quick Bites Live Site Preview")).not.toBeInTheDocument();
 
     const crunchiesCard = screen
       .getByRole("heading", { level: 2, name: "Crunchies Online" })
       .closest("article")!;
-    fireEvent.click(within(crunchiesCard).getByRole("button", { name: /load live preview/i }));
-
-    const crunchiesIframe = screen.getByTitle("Crunchies Online Live Site Preview");
-    expect(crunchiesIframe).toHaveAttribute("src", "https://crunchiesonline.com");
-    expect(crunchiesIframe.closest(".aspect-\\[3\\/4\\]")).toHaveClass("min-h-[440px]", "sm:aspect-[4/3]");
-
-    expect(screen.queryByTitle("Grooovy Live Site Preview")).not.toBeInTheDocument();
-    expect(screen.getByText(/Grooovy does not allow embedded previews/i)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /open live site/i })).toHaveAttribute(
+    expect(within(crunchiesCard).getByRole("link")).toHaveAttribute(
       "href",
-      "https://grooovy.fun",
+      "/work/crunchies-online",
     );
+    expect(
+      within(crunchiesCard).getByText(
+        /redesigned online ordering so Crunchies customers could choose delivery or pickup/i,
+      ),
+    ).toBeInTheDocument();
+
+    const grooovyCard = screen
+      .getByRole("heading", { level: 2, name: "Grooovy" })
+      .closest("article")!;
+    expect(within(grooovyCard).getByRole("link")).toHaveAttribute("href", "/work/grooovy");
   });
 
   it("passes embeddable to MiniBrowserIframe on the project detail page", async () => {

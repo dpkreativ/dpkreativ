@@ -38,12 +38,10 @@ export default function Work() {
             <ProjectCard
               key={project.slug}
               title={project.title}
+              summary={project.caseStudy?.headline ?? project.description[0]}
               tags={project.tags}
-              url={project.url}
-              embeddable={project.embeddable}
               brand={project.brand}
               headingAs="h2"
-              liveLoading="click"
               link={`/work/${project.slug}`}
             />
           ))}
