@@ -50,7 +50,9 @@ function ThemeToggle() {
 
 export default function Header() {
   const [viewModal, setViewModal] = useState(false);
-  const headerNavLinks = navlinks.filter((link) => link.url !== "/contact");
+  const headerNavLinks = navlinks
+    .filter((link) => link.url !== "/contact")
+    .sort((a, b) => a.title.localeCompare(b.title));
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 w-full border-b border-black/10 bg-white/85 backdrop-blur-xl dark:border-white/10 dark:bg-[#111111]/90">
