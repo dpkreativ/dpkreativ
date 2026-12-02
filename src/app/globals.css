@@ -136,14 +136,14 @@
     width: 100%;
     max-width: 100%;
     overflow-x: auto;
-    border: 4px solid #000000;
+    border: 1px solid rgba(0, 0, 0, 0.2);
     background-color: #09090b;
     color: #d4d4d4;
     padding: 1.25rem;
   }
 
   .dark .blog-post-markdown.prose pre {
-    border-color: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.16);
   }
 
   .blog-post-markdown.prose pre code {
@@ -251,7 +251,7 @@
     .blog-post-markdown.prose pre,
     .dark .blog-post-markdown.prose pre {
       padding: 0.875rem;
-      border-width: 3px;
+      border-width: 1px;
     }
 
     .blog-post-markdown.prose pre code {

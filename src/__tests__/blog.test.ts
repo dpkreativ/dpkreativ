@@ -1,4 +1,5 @@
 import {
+  extractMarkdownHeadings,
   getAllPosts,
   getAllPostSlugs,
   getPostBySlug,
@@ -131,5 +132,28 @@ describe("local markdown blog loader", () => {
         "[https://www.youtube.com/watch?v=example](https://www.youtube.com/watch?v=example)",
       ].join("\n")
     );
+  });
+
+  it("extracts h2 and h3 headings outside fenced code blocks with unique anchor IDs", () => {
+    const markdown = [
+      "## **What is** `useLayoutEffect`?",
+      "",
+      "```bash",
+      "## Not a heading inside code",
+      "```",
+      "",
+      "### Understanding `useEffect`",
+      "",
+      "## Summary",
+      "",
+      "## Summary",
+    ].join("\n");
+
+    expect(extractMarkdownHeadings(markdown)).toEqual([
+      { id: "what-is-uselayouteffect", text: "What is useLayoutEffect?", level: 2 },
+      { id: "understanding-useeffect", text: "Understanding useEffect", level: 3 },
+      { id: "summary", text: "Summary", level: 2 },
+      { id: "summary-2", text: "Summary", level: 2 },
+    ]);
   });
 });

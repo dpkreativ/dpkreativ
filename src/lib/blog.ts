@@ -27,6 +27,67 @@ export interface BlogPost extends BlogPostSummary {
   };
 }
 
+export interface MarkdownHeading {
+  id: string;
+  text: string;
+  level: 2 | 3;
+}
+
+export function stripMarkdownFormatting(text: string): string {
+  return text
+    .replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/[`*_~]/g, "")
+    .replace(/\\([\\`*_{}[\]()#+\-.!])/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function slugifyHeading(text: string): string {
+  return stripMarkdownFormatting(text)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export function extractMarkdownHeadings(markdown: string): MarkdownHeading[] {
+  const headings: MarkdownHeading[] = [];
+  const counts = new Map<string, number>();
+  let inFence = false;
+
+  for (const line of markdown.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (/^(`{3,}|~{3,})/.test(trimmed)) {
+      inFence = !inFence;
+      continue;
+    }
+
+    if (inFence) {
+      continue;
+    }
+
+    const match = line.match(/^(#{2,3})\s+(.+?)\s*#*\s*$/);
+    if (!match) {
+      continue;
+    }
+
+    const level = match[1].length as 2 | 3;
+    const text = stripMarkdownFormatting(match[2]);
+    if (!text) {
+      continue;
+    }
+
+    const baseId = slugifyHeading(text) || `section-${headings.length + 1}`;
+    const seen = counts.get(baseId) ?? 0;
+    counts.set(baseId, seen + 1);
+    const id = seen === 0 ? baseId : `${baseId}-${seen + 1}`;
+
+    headings.push({ id, text, level });
+  }
+
+  return headings;
+}
+
 const DEFAULT_BLOG_DIR = path.join(process.cwd(), "blog");
 const FRONTMATTER_REGEX = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/;
 
