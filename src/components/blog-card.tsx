@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 export type BlogCardItem = {
   title: string;
@@ -16,10 +17,12 @@ export default function BlogCard({
   blog,
   priority = false,
   headingAs: Heading = "h3",
+  centerOnMobile = false,
 }: {
   blog: BlogCardItem;
   priority?: boolean;
   headingAs?: "h2" | "h3";
+  centerOnMobile?: boolean;
 }) {
   return (
     <Link
@@ -39,8 +42,18 @@ export default function BlogCard({
         </div>
       )}
 
-      <div className="flex flex-1 flex-col gap-4 p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      <div
+        className={cn(
+          "flex flex-1 flex-col gap-4 p-6",
+          centerOnMobile && "items-center text-center md:items-start md:text-left",
+        )}
+      >
+        <div
+          className={cn(
+            "flex flex-wrap items-center gap-2",
+            centerOnMobile ? "justify-center md:justify-between" : "justify-between",
+          )}
+        >
           <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-black/45 dark:text-white/45">
             {blog.source} <span aria-hidden="true">{"//"}</span>{" "}
             <time dateTime={blog.date}>
@@ -66,7 +79,12 @@ export default function BlogCard({
           {blog.excerpt}
         </p>
 
-        <div className="mt-auto flex items-center gap-2 pt-2 font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-black/55 transition-colors group-hover:text-black dark:text-white/70 dark:group-hover:text-white">
+        <div
+          className={cn(
+            "mt-auto flex items-center gap-2 pt-2 font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-black/55 transition-colors group-hover:text-black dark:text-white/70 dark:group-hover:text-white",
+            centerOnMobile && "justify-center md:justify-start",
+          )}
+        >
           <span>Read Article</span>
           <i aria-hidden="true" className="ri-arrow-right-up-line transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"></i>
         </div>

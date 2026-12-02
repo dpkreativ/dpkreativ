@@ -52,6 +52,19 @@ describe("HeroShowreel preview preloading", () => {
     expect(preview).toHaveClass("min-h-[460px]", "sm:aspect-[16/9]", "lg:aspect-[16/8]");
   });
 
+  it("centralizes telemetry controls and project details on mobile", () => {
+    render(<HeroShowreel projects={featuredProjects} />);
+
+    const telemetryGroup = screen.getByText("01 / 03").parentElement;
+    expect(telemetryGroup).toHaveClass("mx-auto", "md:ml-auto", "md:mr-0");
+
+    const projectHeading = screen.getByRole("heading", { level: 3, name: "First project" });
+    expect(projectHeading.parentElement).toHaveClass("text-center", "md:text-left");
+
+    const caseStudyNav = screen.getByRole("navigation", { name: "Featured project case studies" });
+    expect(caseStudyNav).toHaveClass("justify-center", "md:justify-start");
+  });
+
   it("loads the first preview before it is visible and reuses the warmed next iframe", () => {
     const { container } = render(<HeroShowreel projects={featuredProjects} />);
     expect(container.querySelectorAll("iframe")).toHaveLength(0);

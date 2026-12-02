@@ -65,7 +65,7 @@ export default function HomeClient({
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,0,0,0.03),transparent_35%),radial-gradient(circle_at_top_left,rgba(0,0,0,0.02),transparent_25%)] dark:bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.04),transparent_35%),radial-gradient(circle_at_top_left,rgba(255,255,255,0.02),transparent_25%)]" />
 
         <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 md:py-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)] lg:items-center">
-          <div className="mx-auto max-w-3xl lg:mx-0">
+          <div className="mx-auto flex max-w-3xl flex-col items-center text-center lg:mx-0 lg:items-start lg:text-left">
             <div className="relative w-fit max-w-full">
               <SparkleBackground
                 variant="code"
@@ -81,7 +81,7 @@ export default function HomeClient({
               {"Hi, I'm Divine Orji. I build apps that help businesses run smoothly."}
             </p>
 
-            <div className="hero-cta mt-8 flex flex-wrap items-center gap-4">
+            <div className="hero-cta mt-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
               <a
                 href="#featured-projects"
                 onClick={(e) => {
@@ -135,7 +135,7 @@ export default function HomeClient({
                 />
 
                 {/* Floating About Me CTA */}
-                <div className="absolute bottom-3 right-3 z-10 sm:bottom-4 sm:right-4">
+                <div className="absolute inset-x-0 bottom-3 z-10 flex justify-center lg:inset-x-auto lg:bottom-4 lg:right-4">
                   <Link
                     href="/about"
                     className={getButtonClassName(
@@ -154,7 +154,7 @@ export default function HomeClient({
 
       <section id="featured-projects" className="reveal-section scroll-mt-24">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-          <div className="mb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <div className="mb-10 flex flex-col items-center gap-5 text-center md:flex-row md:items-end md:justify-between md:gap-4 md:text-left">
             <div className="relative w-fit max-w-full">
               <SparkleBackground variant="lightning" size={30} />
               <SplitHeading
@@ -235,7 +235,7 @@ export default function HomeClient({
 
       <section className="reveal-section">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-          <div className="relative mb-10 w-fit max-w-3xl">
+          <div className="relative mx-auto mb-10 w-fit max-w-3xl text-center md:mx-0 md:text-left">
             <SparkleBackground variant="scroll" size={30} />
             <SplitHeading
               as="h2"

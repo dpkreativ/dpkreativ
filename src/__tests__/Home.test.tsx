@@ -51,4 +51,29 @@ describe('Home Page', () => {
       screen.getByRole('navigation', { name: 'Featured project case studies' })
     ).toBeInTheDocument();
   });
+
+  it('centralizes landing page hero, section headers, and article cards on mobile', () => {
+    render(<Home />);
+
+    const heroHeading = screen.getByRole('heading', { level: 1, name: 'Apps for businesses' });
+    const heroTextBlock = heroHeading.parentElement?.parentElement;
+    expect(heroTextBlock).toHaveClass('items-center', 'text-center', 'lg:items-start', 'lg:text-left');
+
+    const heroCtaGroup = screen.getByRole('link', { name: 'See featured projects' }).parentElement;
+    expect(heroCtaGroup).toHaveClass('justify-center', 'lg:justify-start');
+
+    const aboutMeWrap = screen.getByRole('link', { name: 'ABOUT ME' }).parentElement;
+    expect(aboutMeWrap).toHaveClass('inset-x-0', 'flex', 'justify-center', 'lg:inset-x-auto', 'lg:right-4');
+
+    const featuredHeader = screen.getByRole('link', { name: 'VIEW ALL WORK' }).parentElement;
+    expect(featuredHeader).toHaveClass('items-center', 'text-center', 'md:flex-row', 'md:text-left');
+
+    const latestHeading = screen.getByRole('heading', { level: 2, name: 'Latest articles' });
+    const latestHeader = latestHeading.parentElement?.parentElement;
+    expect(latestHeader).toHaveClass('mx-auto', 'text-center', 'md:mx-0', 'md:text-left');
+
+    const firstArticleCard = screen.getByRole('link', { name: /Side Effects in React/i });
+    const cardBody = firstArticleCard.querySelector('.text-center');
+    expect(cardBody).toHaveClass('items-center', 'text-center', 'md:items-start', 'md:text-left');
+  });
 });
