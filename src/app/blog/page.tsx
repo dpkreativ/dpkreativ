@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import BlogArchive from "@/components/blog-archive";
-import { fetchPosts } from "@/lib/hashnode";
-import { HASHNODE_HOST, SITE_URL } from "@/lib/site";
-
-export const revalidate = 3600;
+import { getPostSummaries } from "@/lib/blog";
+import { SITE_URL } from "@/lib/site";
 
 const description = "Divine Orji’s thoughts, guides, and notes on building and shipping software.";
 
@@ -25,9 +23,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function BlogPage() {
-  const data = await fetchPosts(HASHNODE_HOST, 20);
-  const posts = data?.publication?.posts?.edges?.map((edge) => edge.node) || [];
+export default function BlogPage() {
+  const posts = getPostSummaries();
 
   return <BlogArchive posts={posts} />;
 }

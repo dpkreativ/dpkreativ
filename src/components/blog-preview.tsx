@@ -1,11 +1,11 @@
 "use client";
 
-import type { HashnodePost } from "@/lib/hashnode";
+import type { BlogPostSummary } from "@/lib/blog";
 import { useState, useEffect } from "react";
 import BlogCard from "./blog-card";
 
 export default function BlogPreview() {
-  const [posts, setPosts] = useState<HashnodePost[]>([]);
+  const [posts, setPosts] = useState<BlogPostSummary[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -22,7 +22,7 @@ export default function BlogPreview() {
           return;
         }
 
-        const data: { posts?: HashnodePost[] } = await response.json();
+        const data: { posts?: BlogPostSummary[] } = await response.json();
 
         if (!cancelled) {
           setPosts(data.posts ?? []);
@@ -70,16 +70,16 @@ export default function BlogPreview() {
   return (
     <div className="grid gap-6 md:grid-cols-3">
       {posts.map((post) => (
-        <BlogCard 
-          key={post.id} 
+        <BlogCard
+          key={post.id}
           blog={{
             title: post.title,
             excerpt: post.brief,
             date: post.publishedAt,
-            source: "Hashnode",
-            url: post.blogUrl || `/blog/${post.slug}`,
-            slug: post.slug
-          }} 
+            source: post.tags[0]?.name || "Blog",
+            url: `/blog/${post.slug}`,
+            slug: post.slug,
+          }}
         />
       ))}
     </div>

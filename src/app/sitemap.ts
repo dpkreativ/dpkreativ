@@ -1,9 +1,9 @@
 import { MetadataRoute } from "next";
 import { projects } from "@/assets/data";
-import { fetchAllPostSlugs } from "@/lib/hashnode";
-import { HASHNODE_HOST, SITE_URL } from "@/lib/site";
+import { getPostSummaries } from "@/lib/blog";
+import { SITE_URL } from "@/lib/site";
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = ["", "/about", "/work", "/blog", "/contact"].map((route) => ({
     url: `${SITE_URL}${route}`,
     lastModified: new Date(),
@@ -18,18 +18,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  let blogRoutes: any[] = [];
-  try {
-    const slugs = await fetchAllPostSlugs(HASHNODE_HOST);
-    blogRoutes = slugs.map((slug) => ({
-      url: `${SITE_URL}/blog/${slug}`,
-      lastModified: new Date(),
-      changeFrequency: "weekly" as const,
-      priority: 0.6,
-    }));
-  } catch (error) {
-    console.error("Error fetching slugs for sitemap:", error);
-  }
+  const blogRoutes = getPostSummaries().map((post) => ({
+    url: `${SITE_URL}/blog/${post.slug}`,
+    lastModified: new Date(post.publishedAt),
+    changeFrequency: "weekly" as const,
+    priority: 0.6,
+  }));
 
   return [...staticRoutes, ...projectRoutes, ...blogRoutes];
 }

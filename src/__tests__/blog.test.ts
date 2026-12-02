@@ -1,0 +1,116 @@
+import {
+  getAllPosts,
+  getAllPostSlugs,
+  getPostBySlug,
+  getRecommendedPosts,
+  normalizePostMarkdown,
+  parseFrontmatter,
+  parseMarkdownPost,
+} from "@/lib/blog";
+
+describe("local markdown blog loader", () => {
+  it("loads the three Hashnode markdown posts from the blog folder sorted newest-first", () => {
+    const posts = getAllPosts();
+
+    expect(posts).toHaveLength(3);
+    expect(posts.map((post) => post.slug)).toEqual([
+      "side-effects-in-react-uselayouteffect-vs-useeffect",
+      "react-usereducer-hook-the-ultimate-guide",
+      "token-standards-introduction-erc-20-erc-777-erc-721-and-erc-1155",
+    ]);
+
+    for (const post of posts) {
+      expect(post.title).toBeTruthy();
+      expect(post.brief).toBeTruthy();
+      expect(post.canonicalUrl).toMatch(/^https:\/\//);
+      expect(post.sourceUrl).toMatch(/^https:\/\/dpkreativ\.hashnode\.dev\//);
+      expect(post.coverImage?.url).toMatch(/^https:\/\/cdn\.hashnode\.com\//);
+      expect(post.tags.length).toBeGreaterThan(0);
+      expect(post.readTimeInMinutes).toBeGreaterThan(0);
+      expect(post.content.markdown.length).toBeGreaterThan(200);
+      expect(post.content.markdown.startsWith("# ")).toBe(false);
+    }
+  });
+
+  it("retrieves a post by slug and returns null for unknown slugs", () => {
+    const slugs = getAllPostSlugs();
+    expect(slugs).toHaveLength(3);
+
+    const post = getPostBySlug("react-usereducer-hook-the-ultimate-guide");
+    expect(post).not.toBeNull();
+    expect(post?.title).toBe("React useReducer Hook: The Ultimate Guide");
+    expect(post?.canonicalUrl).toBe("https://www.memberstack.com/blog/react-usereducer");
+    expect(post?.content.markdown).toContain("## useState vs useReducer");
+
+    expect(getPostBySlug("non-existent-post")).toBeNull();
+  });
+
+  it("ranks recommended posts by shared tags and excludes the current post", () => {
+    const recommendedForUseLayoutEffect = getRecommendedPosts(
+      ["react", "useeffect"],
+      "side-effects-in-react-uselayouteffect-vs-useeffect",
+      2
+    );
+
+    expect(recommendedForUseLayoutEffect).toHaveLength(2);
+    expect(recommendedForUseLayoutEffect[0].slug).toBe(
+      "react-usereducer-hook-the-ultimate-guide"
+    );
+    expect(
+      recommendedForUseLayoutEffect.some(
+        (post) => post.slug === "side-effects-in-react-uselayouteffect-vs-useeffect"
+      )
+    ).toBe(false);
+
+    const recommendedForTokens = getRecommendedPosts(
+      ["blockchain"],
+      "token-standards-introduction-erc-20-erc-777-erc-721-and-erc-1155",
+      2
+    );
+    expect(recommendedForTokens).toHaveLength(2);
+  });
+
+  it("parses frontmatter with block lists, inline arrays, and fallback values", () => {
+    const raw = [
+      "---",
+      'title: "Sample Post: Testing"',
+      'date: "2026-01-15T00:00:00.000Z"',
+      'canonical: "https://example.com/sample-post"',
+      'tags: ["Next.js", "TypeScript"]',
+      "---",
+      "",
+      "# Sample Post: Testing",
+      "",
+      "First paragraph with [a link](https://example.com) and **bold** text.",
+      "",
+      '![](https://cdn.example.com/diagram.png align="left")',
+    ].join("\n");
+
+    const parsedFrontmatter = parseFrontmatter(raw);
+    expect(parsedFrontmatter.data.tags).toEqual(["Next.js", "TypeScript"]);
+
+    const post = parseMarkdownPost(raw, "sample-post");
+    expect(post.slug).toBe("sample-post");
+    expect(post.title).toBe("Sample Post: Testing");
+    expect(post.canonicalUrl).toBe("https://example.com/sample-post");
+    expect(post.tags).toEqual([
+      { name: "Next.js", slug: "next-js" },
+      { name: "TypeScript", slug: "typescript" },
+    ]);
+    expect(post.brief).toContain("First paragraph with a link and bold text.");
+    expect(post.content.markdown).not.toContain("# Sample Post: Testing");
+    expect(post.content.markdown).toContain("![](https://cdn.example.com/diagram.png)");
+  });
+
+  it("normalizes Hashnode image align attributes and duplicate titles", () => {
+    const markdown = [
+      "# My Title",
+      "",
+      '![Diagram](https://cdn.example.com/img.png align="center")',
+    ].join("\n");
+
+    expect(normalizePostMarkdown(markdown, "My Title")).toBe(
+      "![Diagram](https://cdn.example.com/img.png)"
+    );
+  });
+});

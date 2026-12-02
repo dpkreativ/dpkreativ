@@ -1,6 +1,6 @@
 "use client";
 
-import type { HashnodePost } from "@/lib/hashnode";
+import type { BlogPostSummary } from "@/lib/blog";
 import BlogCard from "@/components/blog-card";
 import RevealText from "@/components/reveal-text";
 import SplitHeading from "@/components/split-heading";
@@ -9,7 +9,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import SparkleBackground from "@/components/sparkle-background";
 
-export default function BlogArchive({ posts }: { posts: HashnodePost[] }) {
+export default function BlogArchive({ posts }: { posts: BlogPostSummary[] }) {
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const container = useRef<HTMLElement>(null);
@@ -131,8 +131,8 @@ export default function BlogArchive({ posts }: { posts: HashnodePost[] }) {
                   title: post.title,
                   excerpt: post.brief,
                   date: post.publishedAt,
-                  source: "Hashnode",
-                  url: post.blogUrl || `/blog/${post.slug}`,
+                  source: post.tags[0]?.name || "Blog",
+                  url: `/blog/${post.slug}`,
                   slug: post.slug,
                 }}
               />
