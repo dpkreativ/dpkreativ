@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useForm, SubmitHandler } from "react-hook-form";
-import Button from "./button";
+import Button, { getButtonClassName } from "./button";
 import { sendEmail } from "@/utils/send-email";
 import Link from "next/link";
 import { useRef } from "react";
@@ -28,10 +28,11 @@ function SuccessMessage() {
       <p className="text-zinc-600 dark:text-zinc-400 text-base md:text-lg font-body leading-relaxed">
         I’ll review your brief and follow up about next steps.
       </p>
-      <Link href="/" className="mx-auto mt-2">
-        <Button className="!px-8 !py-3 !text-xs font-mono font-bold tracking-widest uppercase">
-          <span>Return home</span>
-        </Button>
+      <Link
+        href="/"
+        className={getButtonClassName("mx-auto mt-2 !px-8 !py-3 !text-xs font-mono font-bold tracking-widest uppercase")}
+      >
+        <span>Return home</span>
       </Link>
     </div>
   );

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { projects, type Project } from "@/assets/data";
-import Button from "@/components/button";
+import { getButtonClassName } from "@/components/button";
 import FloatingBackLink from "@/components/floating-back-link";
 import MoreWorkRecommendations from "@/components/more-work-recommendations";
 import SplitHeading from "@/components/split-heading";
@@ -8,7 +8,9 @@ import MiniBrowserIframe from "@/components/mini-browser-iframe";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import React from "react";
-import { SITE_OG_IMAGE, SITE_URL } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
+import { getProjectSchema } from "@/lib/structured-data";
+import JsonLd from "@/components/json-ld";
 import SparkleBackground from "@/components/sparkle-background";
 
 type PageProps = {
@@ -43,25 +45,19 @@ export async function generateMetadata({
 
   if (!project) return {};
 
-  return {
+  const description =
+    project.caseStudy.headline.length >= 90
+      ? project.caseStudy.headline
+      : project.description[0]?.length >= 100 && project.description[0].length <= 160
+        ? project.description[0]
+        : `${project.caseStudy.headline} Built with ${project.stack.join(", ")}.`;
+
+  return buildPageMetadata({
     title: project.title,
-    description: project.caseStudy.headline,
-    alternates: {
-      canonical: `/work/${project.slug}`,
-    },
-    openGraph: {
-      url: `${SITE_URL}/work/${project.slug}`,
-      title: `${project.title} | Divine Orji`,
-      description: project.caseStudy.headline,
-      images: [SITE_OG_IMAGE],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${project.title} | Divine Orji`,
-      description: project.caseStudy.headline,
-      images: [SITE_OG_IMAGE],
-    },
-  };
+    description,
+    path: `/work/${project.slug}`,
+    imageAlt: `${project.title} — case study by Divine Orji`,
+  });
 }
 
 export default async function Page({ params }: PageProps) {
@@ -124,7 +120,9 @@ export default async function Page({ params }: PageProps) {
       : "w-full aspect-[3/4] sm:aspect-[16/9] min-h-[460px] sm:min-h-[460px] lg:min-h-[640px]";
 
   return (
-    <main className="flex-1 w-full min-w-0 flex flex-col pt-[72px] sm:pt-[84px] bg-white text-[#111111] dark:bg-[#111111] dark:text-white">
+    <>
+      <JsonLd data={getProjectSchema(project)} />
+      <main className="flex-1 w-full min-w-0 flex flex-col pt-[72px] sm:pt-[84px] bg-white text-[#111111] dark:bg-[#111111] dark:text-white">
       <div
         className="fixed inset-0 opacity-[0.03] dark:opacity-[0.05] pointer-events-none -z-10"
         style={{
@@ -170,20 +168,30 @@ export default async function Page({ params }: PageProps) {
             {(liveUrl || githubUrl) && (
               <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:gap-4 sm:pt-4">
                 {liveUrl ? (
-                  <a href={liveUrl} target="_blank" rel="noreferrer" className="w-full sm:w-auto">
-                    <Button className="w-full sm:w-auto !whitespace-normal text-center !px-5 sm:!px-6 !py-3 !text-[11px] sm:!text-xs font-mono font-bold !tracking-widest uppercase">
-                      <span>Visit project website</span>
-                      <i className="ri-external-link-line shrink-0" />
-                    </Button>
+                  <a
+                    href={liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={getButtonClassName(
+                      "w-full sm:w-auto gap-2 !whitespace-normal text-center !px-5 sm:!px-6 !py-3 !text-[11px] sm:!text-xs font-mono font-bold !tracking-widest uppercase",
+                    )}
+                  >
+                    <span>Visit project website</span>
+                    <i aria-hidden="true" className="ri-external-link-line shrink-0" />
                   </a>
                 ) : null}
 
                 {githubUrl ? (
-                  <a href={githubUrl} target="_blank" rel="noreferrer" className="w-full sm:w-auto">
-                    <Button className="w-full sm:w-auto !whitespace-normal text-center !bg-white !text-black dark:!bg-black dark:!text-white !border-black dark:!border-white/20 hover:!bg-zinc-100 dark:hover:!bg-zinc-900 !px-5 sm:!px-6 !py-3 !text-[11px] sm:!text-xs font-mono font-bold !tracking-widest uppercase">
-                      <span>View source on GitHub</span>
-                      <i className="ri-github-line shrink-0" />
-                    </Button>
+                  <a
+                    href={githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={getButtonClassName(
+                      "w-full sm:w-auto gap-2 !whitespace-normal text-center !bg-white !text-black dark:!bg-black dark:!text-white !border-black dark:!border-white/20 hover:!bg-zinc-100 dark:hover:!bg-zinc-900 !px-5 sm:!px-6 !py-3 !text-[11px] sm:!text-xs font-mono font-bold !tracking-widest uppercase",
+                    )}
+                  >
+                    <span>View source on GitHub</span>
+                    <i aria-hidden="true" className="ri-github-line shrink-0" />
                   </a>
                 ) : null}
               </div>
@@ -479,5 +487,6 @@ export default async function Page({ params }: PageProps) {
         </section>
       </div>
     </main>
+    </>
   );
 }

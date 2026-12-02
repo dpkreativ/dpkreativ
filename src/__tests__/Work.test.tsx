@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import Work from "@/app/work/work-client";
 import WorkProjectPage from "@/app/work/[id]/page";
 
@@ -25,17 +25,21 @@ jest.mock("gsap/ScrollTrigger", () => ({
 }));
 
 describe("Work Page", () => {
-  it("renders live previews for embeddable projects and external fallback for non-embeddable ones", () => {
+  it("renders click-to-load facades for embeddable projects and external fallback for non-embeddable ones", () => {
     render(<Work />);
 
     expect(screen.queryByText(/preview unavailable/i)).not.toBeInTheDocument();
+    expect(screen.queryByTitle("Crunchies Online Live Site Preview")).not.toBeInTheDocument();
+    expect(screen.queryByTitle("Bonjour Quick Bites Live Site Preview")).not.toBeInTheDocument();
+
+    const crunchiesCard = screen
+      .getByRole("heading", { level: 2, name: "Crunchies Online" })
+      .closest("article")!;
+    fireEvent.click(within(crunchiesCard).getByRole("button", { name: /load live preview/i }));
 
     const crunchiesIframe = screen.getByTitle("Crunchies Online Live Site Preview");
     expect(crunchiesIframe).toHaveAttribute("src", "https://crunchiesonline.com");
     expect(crunchiesIframe.closest(".aspect-\\[3\\/4\\]")).toHaveClass("min-h-[440px]", "sm:aspect-[4/3]");
-
-    const bonjourIframe = screen.getByTitle("Bonjour Quick Bites Live Site Preview");
-    expect(bonjourIframe).toHaveAttribute("src", "https://bonjourquickbites.com");
 
     expect(screen.queryByTitle("Grooovy Live Site Preview")).not.toBeInTheDocument();
     expect(screen.getByText(/Grooovy does not allow embedded previews/i)).toBeInTheDocument();
@@ -71,13 +75,13 @@ describe("Work Page", () => {
     expect(outerGrid).toHaveClass("grid", "grid-cols-1");
 
     const visitLink = screen.getByRole("link", { name: /visit project website/i });
-    expect(visitLink).toHaveClass("w-full", "sm:w-auto");
-    expect(visitLink.querySelector("button")).toHaveClass(
+    expect(visitLink).toHaveClass(
       "w-full",
       "sm:w-auto",
       "!tracking-widest",
       "!whitespace-normal",
     );
+    expect(visitLink.querySelector("button")).toBeNull();
 
     const timelineCell = screen.getByText("[ TIMELINE ]").closest("div");
     expect(timelineCell).toHaveClass("min-w-0");

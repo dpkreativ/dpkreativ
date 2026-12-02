@@ -64,9 +64,9 @@ export default function RecommendedPosts({
   if (posts === null) {
     return (
       <section className="mt-16 border-t border-black/15 pt-10 dark:border-white/15">
-        <h3 className="mb-8 font-display text-2xl uppercase tracking-tighter text-black dark:text-white md:text-3xl">
+        <h2 className="mb-8 font-display text-2xl uppercase tracking-tighter text-black dark:text-white md:text-3xl">
           Recommended <span className="text-zinc-500 dark:text-zinc-400">Posts</span>
-        </h3>
+        </h2>
         <div className="grid gap-6 sm:grid-cols-2">
           {[1, 2].map((i) => (
             <div
@@ -89,9 +89,9 @@ export default function RecommendedPosts({
 
   return (
     <section className="mt-16 border-t border-black/15 pt-10 dark:border-white/15">
-      <h3 className="mb-8 font-display text-2xl uppercase tracking-tighter text-black dark:text-white md:text-3xl">
+      <h2 className="mb-8 font-display text-2xl uppercase tracking-tighter text-black dark:text-white md:text-3xl">
         Recommended <span className="text-zinc-500 dark:text-zinc-400">Posts</span>
-      </h3>
+      </h2>
       <div className="grid gap-6 sm:grid-cols-2">
         {posts.map((post) => (
           <BlogCard

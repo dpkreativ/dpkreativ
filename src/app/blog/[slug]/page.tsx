@@ -6,6 +6,7 @@ import rehypeHighlight from "rehype-highlight";
 import remarkGfm from "remark-gfm";
 import ArticleToc from "@/components/article-toc";
 import BlogArchiveButton from "@/components/blog-archive-button";
+import JsonLd from "@/components/json-ld";
 import RecommendedPosts from "@/components/recommended-posts";
 import {
   extractMarkdownHeadings,
@@ -15,7 +16,9 @@ import {
   normalizePostMarkdown,
   slugifyHeading,
 } from "@/lib/blog";
-import { SITE_URL } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
+import { getBlogPostSchema } from "@/lib/structured-data";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;
@@ -85,29 +88,19 @@ export async function generateMetadata({
 
   const canonicalUrl = post.canonicalUrl || `${SITE_URL}/blog/${slug}`;
 
-  return {
+  return buildPageMetadata({
     title: post.title,
+    socialTitle: post.title,
     description: post.brief,
-    alternates: {
-      canonical: canonicalUrl,
-    },
-    openGraph: {
-      url: `${SITE_URL}/blog/${slug}`,
-      title: post.title,
-      description: post.brief,
-      type: "article",
-      publishedTime: post.publishedAt,
-      authors: ["Divine Orji"],
-      tags: post.tags.map((tag) => tag.name),
-      images: post.coverImage?.url ? [post.coverImage.url] : [],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: post.title,
-      description: post.brief,
-      images: post.coverImage?.url ? [post.coverImage.url] : [],
-    },
-  };
+    path: `/blog/${slug}`,
+    canonical: canonicalUrl,
+    image: post.coverImage?.url,
+    imageAlt: post.title,
+    type: "article",
+    publishedTime: post.publishedAt,
+    authors: [SITE_NAME],
+    tags: post.tags.map((tag) => tag.name),
+  });
 }
 
 export function generateStaticParams() {
@@ -134,7 +127,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     post.sourceUrl && post.sourceUrl !== primaryCanonicalUrl ? post.sourceUrl : null;
 
   return (
-    <main className="flex-1 w-full flex flex-col pt-[84px] bg-white text-[#111111] dark:bg-[#111111] dark:text-white">
+    <>
+      <JsonLd data={getBlogPostSchema(post)} />
+      <main className="flex-1 w-full flex flex-col pt-[84px] bg-white text-[#111111] dark:bg-[#111111] dark:text-white">
       <div
         className="fixed inset-0 -z-10 opacity-[0.03] dark:opacity-[0.05] pointer-events-none"
         style={{
@@ -202,6 +197,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   rehypeHeadingAnchors,
                   [rehypeHighlight, { detect: true, ignoreMissing: true }],
                 ]}
+                components={{
+                  img: ({ alt, ...props }) => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      {...props}
+                      alt={alt && alt.trim().length > 0 ? alt : `Illustration from ${post.title}`}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ),
+                }}
               >
                 {markdownContent}
               </ReactMarkdown>
@@ -256,5 +262,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         />
       </article>
     </main>
+    </>
   );
 }

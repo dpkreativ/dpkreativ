@@ -59,4 +59,28 @@ describe("MiniBrowserIframe", () => {
     expect(handleInteractionChange).toHaveBeenCalledWith(true);
     expect(screen.getByRole("button", { name: /lock scroll/i })).toBeInTheDocument();
   });
+
+  it("renders a click-to-load facade and mounts the iframe only after clicking", () => {
+    render(
+      <MiniBrowserIframe
+        url="https://merphils.com"
+        title="Merphils"
+        liveLoading="click"
+      />,
+    );
+
+    expect(screen.queryByTitle("Merphils Live Site Preview")).not.toBeInTheDocument();
+    expect(screen.getByText("ON DEMAND")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /load live preview/i }));
+
+    const iframe = screen.getByTitle("Merphils Live Site Preview");
+    expect(iframe).toHaveAttribute("src", "https://merphils.com");
+    expect(iframe).toHaveAttribute("loading", "eager");
+    expect(screen.getByRole("status")).toBeInTheDocument();
+
+    fireEvent.load(iframe);
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /lock scroll/i })).toBeInTheDocument();
+  });
 });

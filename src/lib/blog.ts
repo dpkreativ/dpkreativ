@@ -248,12 +248,41 @@ export function normalizePostMarkdown(markdown: string, title?: string): string 
     }
   }
 
-  return normalized
-    .replace(
-      /!\[([^\]]*)\]\(([^)\s]+)(?:\s+[\w:-]+=(?:"[^"]*"|'[^']*'))+\)/g,
-      "![$1]($2)"
-    )
-    .replace(/%\[(https?:\/\/[^\]\s]+)\]/g, "[$1]($1)");
+  let inFence = false;
+  const processedLines = normalized.split("\n").map((line) => {
+    const trimmed = line.trim();
+    if (/^(`{3,}|~{3,})/.test(trimmed)) {
+      inFence = !inFence;
+      return line;
+    }
+
+    if (inFence) {
+      return line;
+    }
+
+    if (/^<hr\s*\/?>$/i.test(trimmed)) {
+      return "---";
+    }
+
+    if (/^<br\s*\/?>$/i.test(trimmed)) {
+      return "";
+    }
+
+    return line
+      .replace(
+        /!\[([^\]]*)\]\(([^)\s]+)(?:\s+[\w:-]+=(?:"[^"]*"|'[^']*'))+\)/g,
+        "![$1]($2)"
+      )
+      .replace(/%\[(https?:\/\/[^\]\s]+)\]/g, "[$1]($1)")
+      .replace(
+        /<a\s+[^>]*href=["']([^"']+)["'][^>]*>([^<]+)<\/a>/gi,
+        "[$2]($1)"
+      )
+      .replace(/\s*<br\s*\/?>\s*$/i, "  ")
+      .replace(/<br\s*\/?>/gi, "  \n");
+  });
+
+  return processedLines.join("\n").trim();
 }
 
 function estimateReadTimeInMinutes(markdown: string): number {

@@ -134,6 +134,28 @@ describe("local markdown blog loader", () => {
     );
   });
 
+  it("converts raw hr, br, and anchor HTML outside fenced code blocks", () => {
+    const markdown = [
+      "Intro line<br />continued",
+      "<hr>",
+      'Photo by <a href="https://example.com" target="_blank">Author</a>',
+      "```tsx",
+      "const el = <br />;",
+      "```",
+    ].join("\n");
+
+    expect(normalizePostMarkdown(markdown)).toBe(
+      [
+        "Intro line  \ncontinued",
+        "---",
+        "Photo by [Author](https://example.com)",
+        "```tsx",
+        "const el = <br />;",
+        "```",
+      ].join("\n")
+    );
+  });
+
   it("extracts h2 and h3 headings outside fenced code blocks with unique anchor IDs", () => {
     const markdown = [
       "## **What is** `useLayoutEffect`?",

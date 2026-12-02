@@ -10,6 +10,8 @@ type ProjectProps = {
   url: string;
   embeddable: boolean;
   link: string;
+  headingAs?: "h2" | "h3";
+  liveLoading?: "lazy" | "eager" | "deferred" | "click";
   brand?: {
     image: string;
     title: string;
@@ -19,13 +21,24 @@ type ProjectProps = {
   } | null;
 };
 
-export function ProjectCard({ title, tags, url, embeddable, link, brand }: ProjectProps) {
+export function ProjectCard({
+  title,
+  tags,
+  url,
+  embeddable,
+  link,
+  brand,
+  headingAs = "h3",
+  liveLoading = "click",
+}: ProjectProps) {
   return (
     <article className="flex min-w-0 w-full flex-col overflow-hidden border border-black/10 bg-white/80 transition-colors focus-within:border-black/40 hover:border-black/40 dark:border-white/10 dark:bg-white/[0.04] dark:focus-within:border-white/40 dark:hover:border-white/40">
       <MiniBrowserIframe
         url={url}
         title={title}
         embeddable={embeddable}
+        brand={brand}
+        liveLoading={liveLoading}
         containerClassName="aspect-[3/4] min-h-[440px] sm:aspect-[4/3] sm:min-h-0 w-full border-0 border-b"
         showCrosshairs={false}
       />
@@ -36,7 +49,7 @@ export function ProjectCard({ title, tags, url, embeddable, link, brand }: Proje
             <ProjectBrandMark brand={brand} fallback={title} />
 
             <RevealText
-              as="h3"
+              as={headingAs}
               className="min-w-0 break-words font-display text-xl sm:text-2xl leading-[1.02] tracking-[-0.03em] text-[#111111] dark:text-white"
               triggerStart="top 92%"
               lineDelay={0.12}

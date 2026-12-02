@@ -229,6 +229,30 @@ export default function HeroShowreel({ projects }: HeroShowreelProps) {
             </span>
           </Link>
         </div>
+
+        <nav
+          aria-label="Featured project case studies"
+          className="mt-4 flex flex-wrap items-center gap-2 border-t border-black/10 pt-4 dark:border-white/10"
+        >
+          {featured.map((project, index) => {
+            const isCurrent = index === activeIndex;
+            return (
+              <Link
+                key={project.slug}
+                href={`/work/${project.slug}`}
+                aria-current={isCurrent ? "true" : undefined}
+                onMouseEnter={() => goToSlide(index)}
+                className={`border px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider transition-colors ${
+                  isCurrent
+                    ? "border-black bg-black text-white dark:border-white dark:bg-white dark:text-black"
+                    : "border-black/10 text-[#111111]/65 hover:border-black/40 hover:text-black dark:border-white/15 dark:text-white/65 dark:hover:border-white/40 dark:hover:text-white"
+                }`}
+              >
+                {String(index + 1).padStart(2, "0")} · {project.title}
+              </Link>
+            );
+          })}
+        </nav>
       </div>
     </div>
   );

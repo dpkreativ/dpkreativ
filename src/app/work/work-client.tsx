@@ -42,6 +42,8 @@ export default function Work() {
               url={project.url}
               embeddable={project.embeddable}
               brand={project.brand}
+              headingAs="h2"
+              liveLoading="click"
               link={`/work/${project.slug}`}
             />
           ))}

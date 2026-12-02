@@ -4,9 +4,19 @@ import SparkleBackground from "@/components/sparkle-background";
 
 export const metadata: Metadata = {
   title: "Not Found",
+  description: "The requested page could not be found on divineorji.com.",
   robots: {
     index: false,
     follow: false,
+  },
+  openGraph: {
+    title: "Not Found | Divine Orji",
+    description: "The requested page could not be found on divineorji.com.",
+  },
+  twitter: {
+    card: "summary",
+    title: "Not Found | Divine Orji",
+    description: "The requested page could not be found on divineorji.com.",
   },
 };
 

@@ -37,9 +37,15 @@ describe('Home Page', () => {
     expect(screen.getByRole('link', { name: 'See featured projects' })).toHaveAttribute('href', '#featured-projects');
   });
 
-  it('renders sections', () => {
+  it('renders sections with server-rendered latest articles and featured project links', () => {
     render(<Home />);
     expect(screen.getByRole('heading', { level: 2, name: 'Featured projects' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'Latest articles' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /Side Effects in React/i })
+    ).toHaveAttribute('href', '/blog/side-effects-in-react-uselayouteffect-vs-useeffect');
+    expect(
+      screen.getByRole('navigation', { name: 'Featured project case studies' })
+    ).toBeInTheDocument();
   });
 });

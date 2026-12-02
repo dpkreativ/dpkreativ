@@ -124,11 +124,13 @@ export default function BlogArchive({ posts }: { posts: BlogPostSummary[] }) {
             >
               <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-black/45 dark:text-white/45">
                 {featuredPost.tags[0]?.name || "Blog"} <span aria-hidden="true">{"//"}</span>{" "}
-                {new Date(featuredPost.publishedAt).toLocaleDateString("en-US", {
-                  month: "short",
-                  day: "numeric",
-                  year: "numeric",
-                })}{" "}
+                <time dateTime={featuredPost.publishedAt}>
+                  {new Date(featuredPost.publishedAt).toLocaleDateString("en-US", {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric",
+                  })}
+                </time>{" "}
                 <span aria-hidden="true">·</span> {featuredPost.readTimeInMinutes} min read
               </span>
 
@@ -219,6 +221,7 @@ export default function BlogArchive({ posts }: { posts: BlogPostSummary[] }) {
             gridPosts.map((post) => (
               <BlogCard
                 key={post.id}
+                headingAs={featuredPost ? "h3" : "h2"}
                 blog={{
                   title: post.title,
                   excerpt: post.brief,

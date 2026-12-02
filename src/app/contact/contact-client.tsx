@@ -91,7 +91,7 @@ export default function ContactClient() {
                   Phone
                 </p>
                 <a
-                  href={`tel:${contact.phone}`}
+                  href={`tel:${contact.phone.startsWith("0") ? `+234${contact.phone.slice(1)}` : contact.phone}`}
                   className="mt-1 block font-mono text-sm font-bold text-black dark:text-white hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors"
                 >
                   {contact.phone}

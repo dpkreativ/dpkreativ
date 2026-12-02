@@ -1,28 +1,24 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/json-ld";
 import AboutClient from "./about-client";
-import { SITE_URL } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
+import { getAboutPageSchema } from "@/lib/structured-data";
 
 const description =
   "Meet Divine Orji, a full-stack software engineer and Head of Engineering at The Kreativ Studio. Explore his work in food ordering, education, and publishing.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "About",
   description,
-  alternates: {
-    canonical: "/about",
-  },
-  openGraph: {
-    url: `${SITE_URL}/about`,
-    title: "About | Divine Orji",
-    description,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "About | Divine Orji",
-    description,
-  },
-};
+  path: "/about",
+  imageAlt: "Portrait of Divine Orji",
+});
 
 export default function AboutPage() {
-  return <AboutClient />;
+  return (
+    <>
+      <JsonLd data={getAboutPageSchema()} />
+      <AboutClient />
+    </>
+  );
 }

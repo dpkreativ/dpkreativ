@@ -103,7 +103,7 @@ export default function Footer() {
           </div>
 
           {navSections.map((section) => (
-            <div key={section.title} className="w-full flex flex-col">
+            <nav key={section.title} aria-label={section.title} className="w-full flex flex-col">
               <span className="font-mono font-bold uppercase tracking-widest text-[10px] text-zinc-400 mb-5">
                 {section.title}
               </span>
@@ -117,7 +117,7 @@ export default function Footer() {
                         rel="noreferrer"
                         className="flex items-center justify-center gap-2 text-zinc-300 hover:text-white transition-colors md:justify-start"
                       >
-                        <i className={`${link.icon} text-sm`} />
+                        <i aria-hidden="true" className={`${link.icon} text-sm`} />
                         <span>{link.title}</span>
                       </a>
                     ) : (
@@ -125,14 +125,14 @@ export default function Footer() {
                         href={link.url}
                         className="flex items-center justify-center gap-2 text-zinc-300 hover:text-white transition-colors md:justify-start"
                       >
-                        <i className={`${link.icon} text-sm`} />
+                        <i aria-hidden="true" className={`${link.icon} text-sm`} />
                         <span>{link.title}</span>
                       </Link>
                     )}
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
           ))}
 
           <div className="col-span-2 md:col-span-1 w-full flex flex-col">
@@ -145,16 +145,16 @@ export default function Footer() {
                   href={`mailto:${contact.email}`}
                   className="flex items-center justify-center gap-2 text-zinc-300 hover:text-white transition-colors md:justify-start"
                 >
-                  <i className="ri-mail-send-line text-sm" />
+                  <i aria-hidden="true" className="ri-mail-send-line text-sm" />
                   <span className="break-all">{contact.email}</span>
                 </a>
               </li>
               <li>
                 <a
-                  href={`tel:${contact.phone}`}
+                  href={`tel:${contact.phone.startsWith("0") ? `+234${contact.phone.slice(1)}` : contact.phone}`}
                   className="flex items-center justify-center gap-2 text-zinc-300 hover:text-white transition-colors md:justify-start"
                 >
-                  <i className="ri-phone-line text-sm" />
+                  <i aria-hidden="true" className="ri-phone-line text-sm" />
                   <span>{contact.phone}</span>
                 </a>
               </li>

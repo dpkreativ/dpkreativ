@@ -1,27 +1,25 @@
 import type { Metadata } from "next";
+import { projects } from "@/assets/data";
+import JsonLd from "@/components/json-ld";
 import WorkClient from "./work-client";
-import { SITE_URL } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
+import { getWorkCollectionSchema } from "@/lib/structured-data";
 
-const description = "Client builds, shipped products, and work in progress by Divine Orji.";
+const description =
+  "Explore client web apps, shipped products, and case studies built by Divine Orji with Next.js, TypeScript, Supabase, and Tailwind CSS.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Work",
   description,
-  alternates: {
-    canonical: "/work",
-  },
-  openGraph: {
-    url: `${SITE_URL}/work`,
-    title: "Work | Divine Orji",
-    description,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Work | Divine Orji",
-    description,
-  },
-};
+  path: "/work",
+  imageAlt: "Divine Orji project portfolio",
+});
 
 export default function WorkPage() {
-  return <WorkClient />;
+  return (
+    <>
+      <JsonLd data={getWorkCollectionSchema(projects)} />
+      <WorkClient />
+    </>
+  );
 }

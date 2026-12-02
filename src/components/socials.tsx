@@ -1,5 +1,13 @@
 import { socials } from "@/assets/data";
 
+const SOCIAL_LABELS: Record<string, string> = {
+  email: "Email Divine Orji",
+  linkedin: "Divine Orji on LinkedIn",
+  github: "Divine Orji on GitHub",
+  blog: "Divine Orji Technical Writing Portfolio",
+  youtube: "Divine Orji on YouTube",
+};
+
 type SocialsProps = {
   className?: string;
   linkClassName?: string;
@@ -19,9 +27,10 @@ export default function Socials({
           href={social.url}
           rel="noreferrer"
           target="_blank"
+          aria-label={SOCIAL_LABELS[social.type] ?? social.type}
           className={`text-[#111111]/68 transition-colors hover:text-black dark:text-white/72 dark:hover:text-white ${linkClassName}`.trim()}
         >
-          <i className={`${social.icon} text-xl ${iconClassName}`.trim()}></i>
+          <i aria-hidden="true" className={`${social.icon} text-xl ${iconClassName}`.trim()}></i>
         </a>
       ))}
     </div>

@@ -4,11 +4,19 @@ import type { BlogPostSummary } from "@/lib/blog";
 import { useState, useEffect } from "react";
 import BlogCard from "./blog-card";
 
-export default function BlogPreview() {
-  const [posts, setPosts] = useState<BlogPostSummary[]>([]);
-  const [loading, setLoading] = useState(true);
+export default function BlogPreview({
+  initialPosts,
+}: {
+  initialPosts?: BlogPostSummary[];
+}) {
+  const [fetchedPosts, setFetchedPosts] = useState<BlogPostSummary[]>([]);
+  const [loading, setLoading] = useState(initialPosts === undefined);
 
   useEffect(() => {
+    if (initialPosts !== undefined) {
+      return;
+    }
+
     let cancelled = false;
 
     async function getPosts() {
@@ -17,7 +25,7 @@ export default function BlogPreview() {
 
         if (!response.ok) {
           if (!cancelled) {
-            setPosts([]);
+            setFetchedPosts([]);
           }
           return;
         }
@@ -25,11 +33,11 @@ export default function BlogPreview() {
         const data: { posts?: BlogPostSummary[] } = await response.json();
 
         if (!cancelled) {
-          setPosts(data.posts ?? []);
+          setFetchedPosts(data.posts ?? []);
         }
       } catch {
         if (!cancelled) {
-          setPosts([]);
+          setFetchedPosts([]);
         }
       } finally {
         if (!cancelled) {
@@ -43,7 +51,9 @@ export default function BlogPreview() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [initialPosts]);
+
+  const posts = initialPosts ?? fetchedPosts;
 
   if (loading) {
     return (

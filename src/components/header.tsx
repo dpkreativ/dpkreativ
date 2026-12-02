@@ -15,7 +15,7 @@ import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import Socials from "./socials";
 
-import Button from "@/components/button";
+import { getButtonClassName } from "@/components/button";
 import { ArrowIcon } from "@/assets/icons";
 
 function ThemeToggle() {
@@ -78,7 +78,7 @@ export default function Header() {
 
         {/* Right: Nav Links (Desktop), Theme Toggle, CTA & Menu Trigger (Mobile) */}
         <div className="flex items-center justify-end gap-4 md:gap-6 lg:gap-8">
-          <nav className="hidden items-center gap-5 md:flex lg:gap-7">
+          <nav aria-label="Primary navigation" className="hidden items-center gap-5 md:flex lg:gap-7">
             {headerNavLinks.map((link) => (
               <Link
                 key={link.id}
@@ -93,11 +93,14 @@ export default function Header() {
           <div className="flex items-center gap-2.5 sm:gap-3">
             <ThemeToggle />
 
-            <Link href="/contact" className="hidden sm:inline-flex">
-              <Button className="!px-4 !py-2.5 !text-[10px] font-mono font-bold tracking-widest uppercase">
-                <span>GET IN TOUCH</span>
-                <ArrowIcon />
-              </Button>
+            <Link
+              href="/contact"
+              className={getButtonClassName(
+                "hidden sm:inline-flex gap-2 !px-4 !py-2.5 !text-[10px] font-mono font-bold tracking-widest uppercase",
+              )}
+            >
+              <span>GET IN TOUCH</span>
+              <ArrowIcon />
             </Link>
 
             <Drawer direction="right" open={viewModal} onOpenChange={setViewModal}>
@@ -139,7 +142,10 @@ export default function Header() {
                   </DrawerClose>
                 </DrawerHeader>
 
-                <div className="flex flex-col gap-8 pb-12 font-display text-4xl leading-none tracking-tight">
+                <nav
+                  aria-label="Mobile navigation"
+                  className="flex flex-col gap-8 pb-12 font-display text-4xl leading-none tracking-tight"
+                >
                   {headerNavLinks.map((link) => (
                     <Link
                       key={link.id}
@@ -150,19 +156,19 @@ export default function Header() {
                       {link.title}
                     </Link>
                   ))}
-                </div>
+                </nav>
 
                 <div className="mt-auto border-t border-black/10 pt-8 dark:border-white/10">
                   <div className="mb-6 sm:hidden">
                     <Link
                       href="/contact"
                       onClick={() => setViewModal(false)}
-                      className="w-full inline-flex"
+                      className={getButtonClassName(
+                        "w-full inline-flex gap-2 !py-3 !text-[10px] font-mono font-bold tracking-widest uppercase justify-center",
+                      )}
                     >
-                      <Button className="w-full !py-3 !text-[10px] font-mono font-bold tracking-widest uppercase justify-center">
-                        <span>GET IN TOUCH</span>
-                        <ArrowIcon />
-                      </Button>
+                      <span>GET IN TOUCH</span>
+                      <ArrowIcon />
                     </Link>
                   </div>
                   <p className="mb-5 font-mono text-[11px] font-bold uppercase tracking-[0.32em] text-[#111111]/45 dark:text-white/50">

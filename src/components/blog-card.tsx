@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 
@@ -17,9 +15,11 @@ export type BlogCardItem = {
 export default function BlogCard({
   blog,
   priority = false,
+  headingAs: Heading = "h3",
 }: {
   blog: BlogCardItem;
   priority?: boolean;
+  headingAs?: "h2" | "h3";
 }) {
   return (
     <Link
@@ -43,10 +43,12 @@ export default function BlogCard({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-black/45 dark:text-white/45">
             {blog.source} <span aria-hidden="true">{"//"}</span>{" "}
-            {new Date(blog.date).toLocaleDateString("en-US", {
-              month: "short",
-              year: "numeric",
-            })}
+            <time dateTime={blog.date}>
+              {new Date(blog.date).toLocaleDateString("en-US", {
+                month: "short",
+                year: "numeric",
+              })}
+            </time>
             {typeof blog.readTimeInMinutes === "number" && blog.readTimeInMinutes > 0 && (
               <>
                 {" "}
@@ -56,9 +58,9 @@ export default function BlogCard({
           </span>
         </div>
 
-        <h3 className="font-display text-xl leading-[1.05] tracking-[-0.03em] text-[#111111] transition-colors group-hover:text-zinc-600 dark:text-white dark:group-hover:text-zinc-300 sm:text-[1.65rem]">
+        <Heading className="font-display text-xl leading-[1.05] tracking-[-0.03em] text-[#111111] transition-colors group-hover:text-zinc-600 dark:text-white dark:group-hover:text-zinc-300 sm:text-[1.65rem]">
           {blog.title}
-        </h3>
+        </Heading>
 
         <p className="line-clamp-3 font-body text-sm leading-7 text-black/70 dark:text-white/75">
           {blog.excerpt}
@@ -66,7 +68,7 @@ export default function BlogCard({
 
         <div className="mt-auto flex items-center gap-2 pt-2 font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-black/55 transition-colors group-hover:text-black dark:text-white/70 dark:group-hover:text-white">
           <span>Read Article</span>
-          <i className="ri-arrow-right-up-line transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"></i>
+          <i aria-hidden="true" className="ri-arrow-right-up-line transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"></i>
         </div>
       </div>
     </Link>

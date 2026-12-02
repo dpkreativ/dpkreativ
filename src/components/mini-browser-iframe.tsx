@@ -1,5 +1,6 @@
 "use client";
 
+import ProjectBrandMark from "@/components/project-brand-mark";
 import { useCallback, useMemo, useState } from "react";
 
 export interface MiniBrowserIframeProps {
@@ -8,10 +9,17 @@ export interface MiniBrowserIframeProps {
   embeddable?: boolean;
   className?: string;
   containerClassName?: string;
-  liveLoading?: "lazy" | "eager" | "deferred";
+  liveLoading?: "lazy" | "eager" | "deferred" | "click";
   onLiveReadyChange?: (isReady: boolean) => void;
   onInteractionChange?: (isInteracting: boolean) => void;
   showCrosshairs?: boolean;
+  brand?: {
+    image: string;
+    title: string;
+    width: number;
+    height: number;
+    invertInDarkMode?: boolean;
+  } | null;
 }
 
 function normalizeUrl(url?: string): string {
@@ -40,13 +48,16 @@ export default function MiniBrowserIframe({
   onLiveReadyChange,
   onInteractionChange,
   showCrosshairs = true,
+  brand,
 }: MiniBrowserIframeProps) {
   const targetUrl = useMemo(() => normalizeUrl(url), [url]);
   const hasLiveUrl = Boolean(targetUrl);
   const canEmbed = hasLiveUrl && embeddable;
   const cleanDomain = useMemo(() => extractDomain(targetUrl), [targetUrl]);
+  const isClickMode = liveLoading === "click";
 
-  const [isLoading, setIsLoading] = useState<boolean>(Boolean(canEmbed));
+  const [hasActivatedClickLoad, setHasActivatedClickLoad] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(Boolean(canEmbed && !isClickMode));
   const [isInteracting, setIsInteracting] = useState<boolean>(false);
   const [reloadKey, setReloadKey] = useState<number>(0);
   const [hasError, setHasError] = useState<boolean>(false);
@@ -57,8 +68,10 @@ export default function MiniBrowserIframe({
   const [lastTargetUrl, setLastTargetUrl] = useState(targetUrl);
   if (targetUrl !== lastTargetUrl) {
     setLastTargetUrl(targetUrl);
+    setHasActivatedClickLoad(false);
+    setIsInteracting(false);
     if (canEmbed) {
-      setIsLoading(true);
+      setIsLoading(!isClickMode);
       setHasError(false);
     }
   }
@@ -71,6 +84,14 @@ export default function MiniBrowserIframe({
     [onInteractionChange],
   );
 
+  const handleActivateClickLoad = useCallback(() => {
+    setHasActivatedClickLoad(true);
+    setIsLoading(true);
+    setHasError(false);
+    setIsInteracting(true);
+    onInteractionChange?.(true);
+  }, [onInteractionChange]);
+
   const handleReload = useCallback(() => {
     setIsLoading(true);
     setHasError(false);
@@ -78,13 +99,19 @@ export default function MiniBrowserIframe({
     onLiveReadyChange?.(false);
   }, [onLiveReadyChange]);
 
-  const isWaitingForLive = isLoading || liveLoading === "deferred";
+  const shouldRenderIframe =
+    canEmbed &&
+    liveLoading !== "deferred" &&
+    (!isClickMode || hasActivatedClickLoad);
+  const iframeLoadingAttr: "lazy" | "eager" =
+    liveLoading === "click" || liveLoading === "eager" ? "eager" : "lazy";
+  const isWaitingForLive = isLoading || !shouldRenderIframe;
 
   return (
     <div
       className={`group/minibrowser relative flex flex-col border border-black/15 bg-white text-[#111111] dark:border-white/15 dark:bg-[#0c0c0c] dark:text-white ${containerClassName}`}
       onMouseLeave={() => {
-        if (isInteracting) {
+        if (isInteracting && !isClickMode) {
           handleInteractionToggle(false);
         }
       }}
@@ -124,7 +151,7 @@ export default function MiniBrowserIframe({
         {/* Left: Address Bar */}
         {hasLiveUrl ? (
           <div className="flex min-w-0 max-w-[190px] items-center gap-1.5 border border-black/10 bg-white px-2 py-0.5 text-[10px] text-zinc-700 dark:border-white/10 dark:bg-[#141414] dark:text-zinc-300 xs:max-w-[240px] sm:max-w-[320px]">
-            <i className="ri-lock-2-line shrink-0 text-[11px] text-emerald-600 dark:text-emerald-400" />
+            <i aria-hidden="true" className="ri-lock-2-line shrink-0 text-[11px] text-emerald-600 dark:text-emerald-400" />
             <span className="truncate font-mono">{cleanDomain}</span>
           </div>
         ) : (
@@ -141,7 +168,13 @@ export default function MiniBrowserIframe({
             </span>
           )}
 
-          {canEmbed && (
+          {canEmbed && isClickMode && !hasActivatedClickLoad && (
+            <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+              ON DEMAND
+            </span>
+          )}
+
+          {shouldRenderIframe && (
             <button
               type="button"
               onClick={handleReload}
@@ -149,7 +182,7 @@ export default function MiniBrowserIframe({
               className="flex h-6 w-6 items-center justify-center border border-black/15 bg-white text-black transition-colors hover:bg-black hover:text-white dark:border-white/15 dark:bg-[#1a1a1a] dark:text-zinc-200 dark:hover:bg-white dark:hover:text-black"
               aria-label="Reload preview"
             >
-              <i className="ri-refresh-line text-xs" />
+              <i aria-hidden="true" className="ri-refresh-line text-xs" />
             </button>
           )}
 
@@ -160,9 +193,9 @@ export default function MiniBrowserIframe({
               rel="noreferrer"
               title={`Open ${cleanDomain} in new tab`}
               className="flex h-6 w-6 items-center justify-center border border-black/15 bg-white text-black transition-colors hover:bg-black hover:text-white dark:border-white/15 dark:bg-[#1a1a1a] dark:text-zinc-200 dark:hover:bg-white dark:hover:text-black"
-              aria-label="Open in new tab"
+              aria-label={`Open ${title} in new tab`}
             >
-              <i className="ri-external-link-line text-xs" />
+              <i aria-hidden="true" className="ri-external-link-line text-xs" />
             </a>
           )}
         </div>
@@ -186,10 +219,62 @@ export default function MiniBrowserIframe({
               Open live site <span aria-hidden="true">↗</span>
             </a>
           </div>
+        ) : canEmbed && isClickMode && !hasActivatedClickLoad ? (
+          <div className="relative flex h-full w-full flex-col items-center justify-center gap-5 overflow-hidden bg-zinc-50 p-6 text-center dark:bg-[#0d0d0d]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-[0.05] dark:opacity-[0.07]"
+              style={{
+                backgroundImage:
+                  "linear-gradient(currentColor 1px, transparent 1px), linear-gradient(90deg, currentColor 1px, transparent 1px)",
+                backgroundSize: "32px 32px",
+              }}
+            />
+
+            <div className="relative z-10 flex max-w-xs flex-col items-center gap-4">
+              {brand && (
+                <ProjectBrandMark
+                  brand={brand}
+                  fallback={title}
+                  className="h-14 w-14 bg-white dark:bg-[#141414]"
+                />
+              )}
+
+              <div className="space-y-1.5">
+                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-zinc-500 dark:text-zinc-400">
+                  Interactive Preview
+                </p>
+                <p className="font-body text-sm text-zinc-700 dark:text-zinc-300">
+                  Load the live {cleanDomain} site inside this frame.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                <button
+                  type="button"
+                  onClick={handleActivateClickLoad}
+                  className="inline-flex items-center gap-2 border border-black bg-black px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-zinc-800 dark:border-white/30 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white"
+                >
+                  <i aria-hidden="true" className="ri-window-line text-sm" />
+                  <span>Load live preview</span>
+                </button>
+
+                <a
+                  href={targetUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 border border-black/20 bg-white px-3.5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-black transition-colors hover:border-black dark:border-white/20 dark:bg-[#141414] dark:text-zinc-200 dark:hover:border-white"
+                >
+                  <span>Visit site</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
         ) : canEmbed ? (
           <>
             {/* Loading Indicator */}
-            {isLoading && liveLoading !== "deferred" && (
+            {isLoading && shouldRenderIframe && (
               <div className="pointer-events-none absolute inset-0 z-10 flex items-end justify-center p-4">
                 <p role="status" className="flex items-center gap-2 border border-black/15 bg-white px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-zinc-600 dark:border-white/15 dark:bg-black dark:text-zinc-400">
                   <span aria-hidden="true" className="h-3 w-3 animate-spin border-2 border-current border-t-transparent" />
@@ -217,12 +302,12 @@ export default function MiniBrowserIframe({
             )}
 
             {/* The Live Iframe */}
-            {liveLoading !== "deferred" && (
+            {shouldRenderIframe && (
               <iframe
                 key={reloadKey}
                 src={targetUrl}
                 title={`${title} Live Site Preview`}
-                loading={liveLoading}
+                loading={iframeLoadingAttr}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
                 tabIndex={isInteracting && !isWaitingForLive ? 0 : -1}
@@ -257,7 +342,7 @@ export default function MiniBrowserIframe({
                   }}
                   className="flex items-center gap-2 border border-black/25 bg-white/95 px-3.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-black shadow-lg backdrop-blur transition-all group-hover/shield:scale-105 group-hover/shield:border-black dark:border-white/25 dark:bg-black/95 dark:text-white dark:group-hover/shield:border-white"
                 >
-                  <i className="ri-cursor-line text-xs" />
+                  <i aria-hidden="true" className="ri-cursor-line text-xs" />
                   <span>Click to interact</span>
                 </button>
               </div>
@@ -269,7 +354,7 @@ export default function MiniBrowserIframe({
                   className="pointer-events-auto flex items-center gap-1.5 border border-black/25 bg-white/95 px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-widest text-black shadow-md backdrop-blur transition-colors hover:bg-black hover:text-white dark:border-white/25 dark:bg-black/95 dark:text-white dark:hover:bg-white dark:hover:text-black"
                   title="Lock scroll to resume page navigation"
                 >
-                  <i className="ri-lock-line text-xs" />
+                  <i aria-hidden="true" className="ri-lock-line text-xs" />
                   <span>Lock Scroll</span>
                 </button>
               </div>

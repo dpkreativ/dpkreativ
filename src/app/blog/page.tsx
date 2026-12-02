@@ -1,30 +1,32 @@
 import type { Metadata } from "next";
 import BlogArchive from "@/components/blog-archive";
+import JsonLd from "@/components/json-ld";
 import { getPostSummaries } from "@/lib/blog";
-import { SITE_URL } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
+import { getBlogCollectionSchema } from "@/lib/structured-data";
 
-const description = "Divine Orji’s thoughts, guides, and notes on building and shipping software.";
+const description =
+  "Practical engineering guides, React and Next.js tutorials, and technical articles by Divine Orji on building and shipping production web apps.";
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description,
-  alternates: {
-    canonical: "/blog",
-  },
-  openGraph: {
-    url: `${SITE_URL}/blog`,
-    title: "Blog | Divine Orji",
+export function generateMetadata(): Metadata {
+  const latestPost = getPostSummaries(1)[0];
+
+  return buildPageMetadata({
+    title: "Blog",
     description,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Blog | Divine Orji",
-    description,
-  },
-};
+    path: "/blog",
+    image: latestPost?.coverImage?.url,
+    imageAlt: latestPost?.title ? `${latestPost.title} — Divine Orji Blog` : "Divine Orji Blog",
+  });
+}
 
 export default function BlogPage() {
   const posts = getPostSummaries();
 
-  return <BlogArchive posts={posts} />;
+  return (
+    <>
+      <JsonLd data={getBlogCollectionSchema(posts)} />
+      <BlogArchive posts={posts} />
+    </>
+  );
 }
