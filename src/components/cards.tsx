@@ -1,4 +1,5 @@
 import { ArrowIcon } from "@/assets/icons";
+import { getButtonClassName } from "@/components/button";
 import ProjectBrandMark from "@/components/project-brand-mark";
 import RevealText from "@/components/reveal-text";
 import Link from "next/link";
@@ -29,22 +30,17 @@ export function ProjectCard({
   return (
     <article className="flex min-w-0 w-full flex-col overflow-hidden border border-black/10 bg-white/80 transition-all duration-300 hover:-translate-y-1 focus-within:border-black/40 hover:border-black/40 dark:border-white/10 dark:bg-white/[0.04] dark:focus-within:border-white/40 dark:hover:border-white/40 dark:hover:bg-white/[0.06]">
       <Link href={link} className="group flex min-w-0 flex-1 flex-col gap-5 p-5 sm:p-6">
-        <div className="flex justify-between gap-3 items-start">
-          <div className="flex items-center gap-3 min-w-0">
-            <ProjectBrandMark brand={brand} fallback={title} />
+        <div className="flex items-center gap-3 min-w-0">
+          <ProjectBrandMark brand={brand} fallback={title} />
 
-            <RevealText
-              as={headingAs}
-              className="min-w-0 break-words font-display text-xl sm:text-2xl leading-[1.02] tracking-[-0.03em] text-[#111111] dark:text-white"
-              triggerStart="top 92%"
-              lineDelay={0.12}
-            >
-              {title}
-            </RevealText>
-          </div>
-          <span className="shrink-0 translate-x-[-10px] opacity-0 text-black transition-all duration-300 ease-out group-hover:translate-x-0 group-hover:opacity-100 dark:text-white">
-            <ArrowIcon />
-          </span>
+          <RevealText
+            as={headingAs}
+            className="min-w-0 break-words font-display text-xl sm:text-2xl leading-[1.02] tracking-[-0.03em] text-[#111111] dark:text-white"
+            triggerStart="top 92%"
+            lineDelay={0.12}
+          >
+            {title}
+          </RevealText>
         </div>
         {summary && (
           <p className="font-body text-sm leading-7 text-black/70 dark:text-white/75">
@@ -52,7 +48,7 @@ export function ProjectCard({
           </p>
         )}
         {tags && (
-          <div className="mt-auto flex flex-wrap gap-2 pt-1 font-mono text-[10px] font-bold uppercase sm:text-xs">
+          <div className="flex flex-wrap gap-2 font-mono text-[10px] font-bold uppercase sm:text-xs">
             {tags.map((tag) => (
               <span
                 key={tag}
@@ -63,6 +59,18 @@ export function ProjectCard({
             ))}
           </div>
         )}
+        <div className="mt-auto border-t border-black/10 pt-4 dark:border-white/10">
+          <span
+            className={getButtonClassName(
+              "w-fit gap-2 px-4 py-2.5 tracking-[0.2em] group-hover:bg-zinc-800 group-hover:border-zinc-800 dark:group-hover:bg-white dark:group-hover:border-white/40",
+            )}
+          >
+            <span>View case study</span>
+            <span className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+              <ArrowIcon />
+            </span>
+          </span>
+        </div>
       </Link>
     </article>
   );

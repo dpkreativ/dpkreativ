@@ -37,10 +37,10 @@ describe("Work Page", () => {
     const crunchiesCard = screen
       .getByRole("heading", { level: 2, name: "Crunchies Online" })
       .closest("article")!;
-    expect(within(crunchiesCard).getByRole("link")).toHaveAttribute(
-      "href",
-      "/work/crunchies-online",
-    );
+    const crunchiesLink = within(crunchiesCard).getByRole("link");
+    expect(crunchiesLink).toHaveAttribute("href", "/work/crunchies-online");
+    expect(crunchiesLink.querySelector("button")).toBeNull();
+    expect(within(crunchiesCard).getByText(/view case study/i)).toBeInTheDocument();
     expect(
       within(crunchiesCard).getByText(
         /redesigned online ordering so Crunchies customers could choose delivery or pickup/i,
@@ -51,6 +51,7 @@ describe("Work Page", () => {
       .getByRole("heading", { level: 2, name: "Grooovy" })
       .closest("article")!;
     expect(within(grooovyCard).getByRole("link")).toHaveAttribute("href", "/work/grooovy");
+    expect(within(grooovyCard).getByText(/view case study/i)).toBeInTheDocument();
   });
 
   it("passes embeddable to MiniBrowserIframe on the project detail page", async () => {
