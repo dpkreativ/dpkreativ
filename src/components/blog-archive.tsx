@@ -81,7 +81,7 @@ export default function BlogArchive({ posts }: { posts: BlogPostSummary[] }) {
               <SparkleBackground variant="scroll" size={34} />
               <SplitHeading
                 as="h1"
-                className="font-display text-3xl sm:text-6xl md:text-7xl uppercase tracking-tighter leading-[0.88] text-black dark:text-white"
+                className="font-display text-3xl sm:text-6xl md:text-7xl tracking-tighter leading-[1.02] text-black dark:text-white"
               >
                 My thoughts
               </SplitHeading>

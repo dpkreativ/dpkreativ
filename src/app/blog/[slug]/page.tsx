@@ -156,7 +156,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </div>
           )}
 
-          <h1 className="max-w-5xl font-display text-3xl uppercase tracking-tighter leading-[1.06] text-black dark:text-white sm:text-5xl md:text-6xl">
+          <h1 className="max-w-5xl font-display text-3xl tracking-tighter leading-[1.06] text-black dark:text-white sm:text-5xl md:text-6xl">
             {post.title}
           </h1>
 

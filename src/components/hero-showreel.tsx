@@ -197,7 +197,7 @@ export default function HeroShowreel({ projects }: HeroShowreelProps) {
           {activeProject.caseStudy?.timeline && <span>{activeProject.caseStudy.timeline}</span>}
         </div>
 
-        <h3 className="mt-2 font-display text-xl uppercase tracking-tight text-[#111111] dark:text-white sm:text-3xl md:text-4xl">
+        <h3 className="mt-2 font-display text-xl tracking-tight text-[#111111] dark:text-white sm:text-3xl md:text-4xl">
           {activeProject.title}
         </h3>
 

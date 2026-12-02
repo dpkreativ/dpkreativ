@@ -72,7 +72,7 @@ export default function HomeClient({
                 size={34}
                 className="right-1 mt-1.5 sm:-right-6 sm:-mt-1"
               />
-              <h1 className="hero-headline font-display text-[clamp(3rem,14vw,3.5rem)] leading-[0.88] tracking-[-0.04em] text-[#111111] dark:text-white uppercase sm:text-[clamp(3.5rem,8vw,6.5rem)]">
+              <h1 className="hero-headline font-display text-[clamp(3rem,14vw,3.5rem)] leading-[1.02] tracking-[-0.04em] text-[#111111] dark:text-white sm:text-[clamp(3.5rem,8vw,6.5rem)]">
                 Web apps for businesses
               </h1>
             </div>
@@ -159,7 +159,7 @@ export default function HomeClient({
               <SparkleBackground variant="lightning" size={30} />
               <SplitHeading
                 as="h2"
-                className="font-display text-[clamp(2rem,5.8vw,4.5rem)] sm:text-[clamp(2.4rem,5.8vw,4.5rem)] leading-[0.96] tracking-[-0.04em] text-[#111111] dark:text-white uppercase"
+                className="font-display text-[clamp(2rem,5.8vw,4.5rem)] sm:text-[clamp(2.4rem,5.8vw,4.5rem)] leading-[1.04] tracking-[-0.04em] text-[#111111] dark:text-white"
               >
                 Featured projects
               </SplitHeading>
@@ -239,7 +239,7 @@ export default function HomeClient({
             <SparkleBackground variant="scroll" size={30} />
             <SplitHeading
               as="h2"
-              className="font-display text-[clamp(2rem,5.8vw,4.5rem)] sm:text-[clamp(2.4rem,5.8vw,4.5rem)] leading-[0.96] tracking-[-0.04em] text-[#111111] dark:text-white uppercase"
+              className="font-display text-[clamp(2rem,5.8vw,4.5rem)] sm:text-[clamp(2.4rem,5.8vw,4.5rem)] leading-[1.04] tracking-[-0.04em] text-[#111111] dark:text-white"
             >
               Latest articles
             </SplitHeading>

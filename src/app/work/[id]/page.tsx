@@ -143,7 +143,7 @@ export default async function Page({ params }: PageProps) {
                 <SparkleBackground variant="lightning" size={34} />
                 <SplitHeading
                   as="h1"
-                  className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl uppercase tracking-tighter leading-[0.98] sm:leading-[0.92] md:leading-[0.88] text-black dark:text-white break-words"
+                  className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tighter leading-[1.04] sm:leading-[1.02] text-black dark:text-white break-words"
                 >
                   {project.title}
                 </SplitHeading>
@@ -205,7 +205,7 @@ export default async function Page({ params }: PageProps) {
                 <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500 dark:text-zinc-400 font-bold">
                   Client
                 </p>
-                <p className="font-display text-xl sm:text-2xl uppercase tracking-tight text-black dark:text-white break-words">
+                <p className="font-display text-xl sm:text-2xl tracking-tight text-black dark:text-white break-words">
                   {project.client}
                 </p>
               </div>
@@ -272,7 +272,7 @@ export default async function Page({ params }: PageProps) {
               <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 font-bold">
                 {metric.label}
               </span>
-              <span className="font-display text-base sm:text-xl lg:text-2xl uppercase tracking-tight leading-tight text-black dark:text-white break-words">
+              <span className="font-display text-base sm:text-xl lg:text-2xl tracking-tight leading-tight text-black dark:text-white break-words">
                 {metric.value}
               </span>
             </div>
@@ -305,7 +305,7 @@ export default async function Page({ params }: PageProps) {
                 <SparkleBackground variant="target" size={26} />
                 <SplitHeading
                   as="h2"
-                  className="font-display text-2xl sm:text-3xl md:text-4xl uppercase tracking-tighter leading-[1.08] sm:leading-none break-words"
+                  className="font-display text-2xl sm:text-3xl md:text-4xl tracking-tighter leading-[1.08] sm:leading-[1.04] break-words"
                 >
                   About the project
                 </SplitHeading>
@@ -323,7 +323,7 @@ export default async function Page({ params }: PageProps) {
             <article className="grid min-w-0 grid-cols-1 gap-5 border border-black/15 bg-white p-5 sm:p-6 dark:border-white/15 dark:bg-[#0A0A0A] md:p-10">
               <SplitHeading
                 as="h2"
-                className="font-display text-2xl sm:text-3xl md:text-4xl uppercase tracking-tighter leading-[1.08] sm:leading-none break-words"
+                className="font-display text-2xl sm:text-3xl md:text-4xl tracking-tighter leading-[1.08] sm:leading-[1.04] break-words"
               >
                 Project goals
               </SplitHeading>
@@ -351,7 +351,7 @@ export default async function Page({ params }: PageProps) {
                   <SparkleBackground variant="terminal" size={28} />
                   <SplitHeading
                     as="h2"
-                    className="font-display text-2xl sm:text-3xl md:text-5xl uppercase tracking-tighter leading-[1.08] sm:leading-none break-words"
+                    className="font-display text-2xl sm:text-3xl md:text-5xl tracking-tighter leading-[1.08] sm:leading-[1.04] break-words"
                   >
                     How I approached the project
                   </SplitHeading>
@@ -370,7 +370,7 @@ export default async function Page({ params }: PageProps) {
                       {step.eyebrow}
                     </p>
 
-                    <h3 className="mt-3 sm:mt-4 font-display text-lg sm:text-2xl uppercase tracking-tight leading-snug text-black dark:text-white break-words">
+                    <h3 className="mt-3 sm:mt-4 font-display text-lg sm:text-2xl tracking-tight leading-snug text-black dark:text-white break-words">
                       {step.title}
                     </h3>
 
@@ -395,7 +395,7 @@ export default async function Page({ params }: PageProps) {
                   <SparkleBackground variant="trophy" size={28} />
                   <SplitHeading
                     as="h2"
-                    className="font-display text-2xl sm:text-3xl md:text-5xl uppercase tracking-tighter leading-[1.08] sm:leading-none break-words"
+                    className="font-display text-2xl sm:text-3xl md:text-5xl tracking-tighter leading-[1.08] sm:leading-[1.04] break-words"
                   >
                     Project results
                   </SplitHeading>
@@ -424,7 +424,7 @@ export default async function Page({ params }: PageProps) {
         {/* Engineering Reflection */}
         {project.caseStudy.reflection && (
           <section className="min-w-0 border border-black/15 bg-black/[0.02] p-5 sm:p-8 dark:border-white/15 dark:bg-white/[0.02] md:p-12">
-            <p className="font-display text-lg sm:text-2xl md:text-3xl uppercase tracking-tight leading-snug text-black dark:text-white break-words">
+            <p className="font-display text-lg sm:text-2xl md:text-3xl tracking-tight leading-snug text-black dark:text-white break-words">
               {project.caseStudy.reflection}
             </p>
           </section>
@@ -440,7 +440,7 @@ export default async function Page({ params }: PageProps) {
               &larr; PREVIOUS CASE STUDY
             </span>
             <div className="mt-2.5 sm:mt-3 flex flex-col gap-1 lg:flex-row lg:items-baseline lg:justify-between lg:gap-4">
-              <span className="font-display text-xl sm:text-2xl uppercase tracking-tight leading-tight text-black dark:text-white break-words">
+              <span className="font-display text-xl sm:text-2xl tracking-tight leading-tight text-black dark:text-white break-words">
                 {prevProject.title}
               </span>
               <span className="shrink-0 font-mono text-[11px] sm:text-xs uppercase text-zinc-500 dark:text-zinc-400">
@@ -457,7 +457,7 @@ export default async function Page({ params }: PageProps) {
               NEXT CASE STUDY &rarr;
             </span>
             <div className="mt-2.5 sm:mt-3 flex flex-col gap-1 sm:items-end lg:flex-row-reverse lg:items-baseline lg:justify-between lg:gap-4">
-              <span className="font-display text-xl sm:text-2xl uppercase tracking-tight leading-tight text-black dark:text-white break-words">
+              <span className="font-display text-xl sm:text-2xl tracking-tight leading-tight text-black dark:text-white break-words">
                 {nextProject.title}
               </span>
               <span className="shrink-0 font-mono text-[11px] sm:text-xs uppercase text-zinc-500 dark:text-zinc-400">
