@@ -52,7 +52,7 @@ describe('Home Page', () => {
     ).toBeInTheDocument();
   });
 
-  it('centralizes landing page hero, section headers, and article cards on mobile', () => {
+  it('centralizes landing page hero and section headers on mobile without centering article cards', () => {
     render(<Home />);
 
     const heroHeading = screen.getByRole('heading', { level: 1, name: 'Apps for businesses' });
@@ -73,7 +73,6 @@ describe('Home Page', () => {
     expect(latestHeader).toHaveClass('mx-auto', 'text-center', 'md:mx-0', 'md:text-left');
 
     const firstArticleCard = screen.getByRole('link', { name: /Side Effects in React/i });
-    const cardBody = firstArticleCard.querySelector('.text-center');
-    expect(cardBody).toHaveClass('items-center', 'text-center', 'md:items-start', 'md:text-left');
+    expect(firstArticleCard.querySelector('.text-center')).toBeNull();
   });
 });

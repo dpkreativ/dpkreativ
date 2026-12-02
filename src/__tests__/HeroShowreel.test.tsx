@@ -52,17 +52,18 @@ describe("HeroShowreel preview preloading", () => {
     expect(preview).toHaveClass("min-h-[460px]", "sm:aspect-[16/9]", "lg:aspect-[16/8]");
   });
 
-  it("centralizes telemetry controls and project details on mobile", () => {
+  it("keeps telemetry controls and project card details uncentered on mobile", () => {
     render(<HeroShowreel projects={featuredProjects} />);
 
     const telemetryGroup = screen.getByText("01 / 03").parentElement;
-    expect(telemetryGroup).toHaveClass("mx-auto", "md:ml-auto", "md:mr-0");
+    expect(telemetryGroup).toHaveClass("ml-auto");
+    expect(telemetryGroup).not.toHaveClass("mx-auto");
 
     const projectHeading = screen.getByRole("heading", { level: 3, name: "First project" });
-    expect(projectHeading.parentElement).toHaveClass("text-center", "md:text-left");
+    expect(projectHeading.parentElement).not.toHaveClass("text-center");
 
     const caseStudyNav = screen.getByRole("navigation", { name: "Featured project case studies" });
-    expect(caseStudyNav).toHaveClass("justify-center", "md:justify-start");
+    expect(caseStudyNav).not.toHaveClass("justify-center");
   });
 
   it("loads the first preview before it is visible and reuses the warmed next iframe", () => {

@@ -65,10 +65,10 @@ export default function BlogPreview({
           >
             <div className="aspect-[16/9] w-full bg-black/10 dark:bg-white/10" />
             <div className="p-6">
-              <div className="mx-auto mb-4 h-3 w-1/2 bg-black/10 dark:bg-white/10 md:mx-0" />
+              <div className="mb-4 h-3 w-1/2 bg-black/10 dark:bg-white/10" />
               <div className="mb-3 h-7 bg-black/10 dark:bg-white/10" />
               <div className="mb-2 h-3 bg-black/10 dark:bg-white/10" />
-              <div className="mx-auto h-3 w-2/3 bg-black/10 dark:bg-white/10 md:mx-0" />
+              <div className="h-3 w-2/3 bg-black/10 dark:bg-white/10" />
             </div>
           </div>
         ))}
@@ -89,7 +89,6 @@ export default function BlogPreview({
       {posts.map((post) => (
         <BlogCard
           key={post.id}
-          centerOnMobile
           blog={{
             title: post.title,
             excerpt: post.brief,

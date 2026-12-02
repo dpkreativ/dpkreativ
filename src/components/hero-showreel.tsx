@@ -121,7 +121,7 @@ export default function HeroShowreel({ projects }: HeroShowreelProps) {
 
       {/* Showreel Telemetry Bar & Header Nav Buttons */}
       <div className="flex items-center justify-between border-b border-black/10 px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#111111]/70 dark:border-white/10 dark:text-white/70">
-        <div className="mx-auto flex items-center gap-3 md:ml-auto md:mr-0">
+        <div className="ml-auto flex items-center gap-3">
           {isPaused && (
             <span className="font-mono text-[9px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
               [PAUSED]
@@ -191,8 +191,8 @@ export default function HeroShowreel({ projects }: HeroShowreelProps) {
       </div>
 
       {/* Project Details Panel */}
-      <div className="border-t border-black/10 bg-white p-5 text-center text-[#111111] dark:border-white/10 dark:bg-[#080808] dark:text-white sm:p-7 md:p-8 md:text-left">
-        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-zinc-500 dark:text-zinc-400 md:justify-between">
+      <div className="border-t border-black/10 bg-white p-5 text-[#111111] dark:border-white/10 dark:bg-[#080808] dark:text-white sm:p-7 md:p-8">
+        <div className="flex items-center justify-between gap-4 font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-zinc-500 dark:text-zinc-400">
           <span>{activeProject.client}</span>
           {activeProject.caseStudy?.timeline && <span>{activeProject.caseStudy.timeline}</span>}
         </div>
@@ -202,13 +202,13 @@ export default function HeroShowreel({ projects }: HeroShowreelProps) {
         </h3>
 
         {activeProject.caseStudy?.headline && (
-          <p className="mx-auto mt-2 max-w-3xl line-clamp-2 font-body text-xs leading-relaxed text-[#111111]/70 dark:text-white/70 sm:text-sm md:mx-0 md:text-base">
+          <p className="mt-2 line-clamp-2 font-body text-xs leading-relaxed text-[#111111]/70 dark:text-white/70 sm:text-sm md:text-base max-w-3xl">
             {activeProject.caseStudy.headline}
           </p>
         )}
 
-        <div className="mt-5 flex flex-col items-center gap-4 border-t border-black/10 pt-4 dark:border-white/10 md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-3">
-          <div className="flex flex-wrap justify-center gap-2 md:justify-start">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-black/10 dark:border-white/10">
+          <div className="flex flex-wrap gap-2">
             {activeProject.tags.slice(0, 4).map((tag) => (
               <span
                 key={tag}
@@ -232,7 +232,7 @@ export default function HeroShowreel({ projects }: HeroShowreelProps) {
 
         <nav
           aria-label="Featured project case studies"
-          className="mt-4 flex flex-wrap items-center justify-center gap-2 border-t border-black/10 pt-4 dark:border-white/10 md:justify-start"
+          className="mt-4 flex flex-wrap items-center gap-2 border-t border-black/10 pt-4 dark:border-white/10"
         >
           {featured.map((project, index) => {
             const isCurrent = index === activeIndex;
